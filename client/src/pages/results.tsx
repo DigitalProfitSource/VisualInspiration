@@ -2,7 +2,7 @@ import { AssessmentNotices } from "@/components/assessment-notices";
 import { assessmentFocus, assessmentNarrative } from "@shared/report-presentation";
 import { useEffect, useState, useRef } from "react";
 import { useLocation, useSearch, Link } from "wouter";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
   AreaChart, Area,
@@ -18,6 +18,7 @@ import { GlassCard, GlassButton } from "@/components/ui/glass-ui";
 import { Button } from "@/components/ui/button";
 
 function useCountUp(end: number, duration: number = 1500) {
+  const reduceMotion = useReducedMotion();
   const [value, setValue] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
@@ -26,6 +27,7 @@ function useCountUp(end: number, duration: number = 1500) {
   targetRef.current = end;
 
   useEffect(() => {
+    if (reduceMotion) { setValue(end); return; }
     if (hasAnimated.current) return;
     if (!isInView) return;
     if (targetRef.current === 0) return;
@@ -41,7 +43,7 @@ function useCountUp(end: number, duration: number = 1500) {
       if (progress < 1) requestAnimationFrame(animate);
     };
     requestAnimationFrame(animate);
-  }, [isInView, end, duration]);
+  }, [isInView, end, duration, reduceMotion]);
 
   return { value, ref };
 }
@@ -57,12 +59,14 @@ function AnimatedMoney({
   prefix?: string;
   className?: string;
 }) {
+  const reduceMotion = useReducedMotion();
   const [display, setDisplay] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
   const hasAnimated = useRef(false);
 
   useEffect(() => {
+    if (reduceMotion) { setDisplay(value); return; }
     if (hasAnimated.current || !isInView || value === 0) return;
     hasAnimated.current = true;
     const startTime = performance.now();
@@ -74,7 +78,7 @@ function AnimatedMoney({
       if (progress < 1) requestAnimationFrame(animate);
     };
     requestAnimationFrame(animate);
-  }, [isInView, value, duration]);
+  }, [isInView, value, duration, reduceMotion]);
 
   return (
     <span ref={ref} className={className}>
@@ -85,12 +89,14 @@ function AnimatedMoney({
 
 // ── Phase 2: Business Health Score Dashboard ──────────────────────────────────
 function AnimatedGauge({ score, size = 160, stroke = 14 }: { score: number; size?: number; stroke?: number }) {
+  const reduceMotion = useReducedMotion();
   const [displayScore, setDisplayScore] = useState(0);
   const ref = useRef<SVGSVGElement>(null);
   const isInView = useInView(ref as React.RefObject<Element>, { once: true, amount: 0.3 });
   const hasAnimated = useRef(false);
 
   useEffect(() => {
+    if (reduceMotion) { setDisplayScore(score); return; }
     if (hasAnimated.current || !isInView) return;
     hasAnimated.current = true;
     const startTime = performance.now();
@@ -102,7 +108,7 @@ function AnimatedGauge({ score, size = 160, stroke = 14 }: { score: number; size
       if (progress < 1) requestAnimationFrame(animate);
     };
     requestAnimationFrame(animate);
-  }, [isInView, score]);
+  }, [isInView, score, reduceMotion]);
 
   const r = (size - stroke) / 2;
   const circumference = 2 * Math.PI * r;
@@ -674,13 +680,14 @@ export default function Results() {
           href="/"
           className="flex items-center gap-2 text-sm text-[#6b7280] hover:text-[#00D9FF] transition-colors"
           data-testid="link-back-to-main-site"
+          aria-label="Back to SimpleSequence"
         >
           <span className="hidden md:inline">Back to Main Site</span>
           <ExternalLink size={16} />
         </Link>
       </header>
 
-      <main className="relative z-10 pt-32 pb-20 px-4 md:px-8 max-w-[900px] mx-auto">
+      <main id="main-content" tabIndex={-1} className="relative z-10 pt-32 pb-20 px-4 md:px-8 max-w-[900px] mx-auto">
 
         {/* === TITLE === */}
         <motion.div

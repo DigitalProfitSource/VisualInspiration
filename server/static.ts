@@ -14,6 +14,8 @@ export function serveStatic(app: Express) {
   app.use(express.static(distPath));
 
   app.use("*", (req, res) => {
+    const pathname = req.originalUrl.split("?")[0].replace(/\/+$/, "") || "/";
+    if (pathname !== "/assessment" && pathname !== "/results") res.status(404);
     const userAgent = req.headers["user-agent"];
     
     if (isBot(userAgent)) {

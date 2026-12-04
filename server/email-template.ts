@@ -24,6 +24,14 @@ interface AssessmentEmailData {
 }
 
 export function generateAssessmentEmailHTML(data: AssessmentEmailData): string {
+  const escape = (value: string) => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
+  data = { ...data,
+    contactName: escape(data.contactName), businessName: escape(data.businessName),
+    industry: escape(data.industry), niche: escape(data.niche), teamSize: escape(data.teamSize),
+    avgJobValue: escape(data.avgJobValue), monthlyLeadVolume: escape(data.monthlyLeadVolume),
+    captureFindings: data.captureFindings.map(escape), convertFindings: data.convertFindings.map(escape), compoundFindings: data.compoundFindings.map(escape),
+  };
+
   // Withdraw legacy outcome/statistical claims from generated narrative; retain scores and amounts.
   data = { ...data,
     blindspots: ["Review response coverage, follow-up handoffs, and permission for customer outreach against actual records."],

@@ -3,7 +3,7 @@ import { AssessmentNotices } from "@/components/assessment-notices";
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
-      <main className="flex-1 flex items-center justify-center px-6 py-20">
+      <main id="main-content" tabIndex={-1} className="flex-1 flex items-center justify-center px-6 py-20">
         <div className="max-w-md space-y-5">
           <p className="text-cyan-400">SimpleSequence</p>
           <h1 className="text-3xl font-heading">This page could not be found</h1>

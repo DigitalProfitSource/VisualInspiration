@@ -1934,7 +1934,7 @@ export default function Assessment() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen text-foreground font-sans relative overflow-hidden bg-background flex items-center justify-center">
+      <main id="main-content" tabIndex={-1} className="min-h-screen text-foreground font-sans relative overflow-hidden bg-background flex flex-col items-center justify-center">
         <div className="fixed inset-0 z-0 bg-grid-pattern pointer-events-none" />
         <div className="fixed inset-0 z-0 bg-gradient-to-b from-background via-transparent to-background pointer-events-none" />
         <motion.div
@@ -1980,17 +1980,17 @@ export default function Assessment() {
               View my results
             </a>
             <a
-              href="https://api.leadconnectorhq.com/widget/booking/3thrLJtlhjEWrn7rrzMi"
+              href="https://simplesequence.ai/book"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-sm transition-colors"
             >
-              Book a Strategy Call <ArrowRight size={15} />
+              Talk with Cesar <ArrowRight size={15} />
             </a>
           </div>
         </motion.div>
         <AssessmentNotices />
-      </div>
+      </main>
     );
   }
 
@@ -2018,7 +2018,7 @@ export default function Assessment() {
         </a>
       </header>
 
-      <main className="relative z-10 pt-32 pb-12 px-4 md:px-8 max-w-2xl mx-auto min-h-[calc(100vh-80px)] flex flex-col">
+      <main id="main-content" tabIndex={-1} className="relative z-10 pt-32 pb-12 px-4 md:px-8 max-w-2xl mx-auto min-h-[calc(100vh-80px)] flex flex-col">
         <div className="mb-8">
           {currentStepIndex === 0 && (
             <p className="mb-5 text-sm text-slate-400">
