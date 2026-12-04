@@ -173,19 +173,7 @@ export async function registerRoutes(
     }
   });
 
-  // Get all leads (for admin purposes)
-  app.get("/api/leads", async (req, res) => {
-    try {
-      const leads = await storage.getLeads();
-      res.json({ success: true, leads });
-    } catch (error) {
-      console.error("Error fetching leads:", error);
-      res.status(500).json({ 
-        success: false, 
-        error: "Failed to fetch leads" 
-      });
-    }
-  });
+  // Bulk lead listing is not a public API.
 
   // Assessment submission endpoint
   app.post("/api/assessment/submit", async (req, res) => {
@@ -252,33 +240,10 @@ export async function registerRoutes(
     return res.json({ leadId, success: true });
   });
 
-  // Update assessment contact info
-  app.post("/api/assessment/:leadId/contact", async (req, res) => {
-    try {
-      const { leadId } = req.params;
-      
-      const schema = z.object({
-        contactName: z.string().min(1),
-        contactEmail: z.string().email(),
-        contactPhone: z.string().optional(),
-        contactWebsite: z.string().optional(),
-        userFeedback: z.string().optional(),
-      });
-
-      const contactInfo = schema.parse(req.body);
-
-      const updated = await storage.updateAssessmentLeadContact(leadId, contactInfo);
-
-      if (!updated) {
-        res.status(404).json({ error: "Lead not found" });
-        return;
-      }
-
-      res.json({ success: true });
-    } catch (error) {
-      console.error("Error submitting contact:", error);
-      res.status(400).json({ error: "Invalid contact data" });
-    }
+  // Contact changes require an authenticated administration path. A public result
+  // link is read-only and must never authorize changes to the stored contact.
+  app.post("/api/assessment/:leadId/contact", (_req, res) => {
+    res.status(403).json({ error: "Contact updates are not available through public assessment links" });
   });
 
   // Get assessment by ID
