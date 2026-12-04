@@ -60,12 +60,11 @@ export function Footer() {
               <MobileAccordion title="Navigation">
                 <ul className="flex flex-wrap gap-x-4 gap-y-1.5 md:gap-x-5">
                   {[
-                    { name: "Home", href: "/" },
-                    { name: "Solutions", href: "/solutions" },
-                    { name: "Industries", href: "/industries" },
-                    { name: "Process", href: "/process" },
-                    { name: "Offers", href: "/offers" },
-                    { name: "Blog", href: "/blog" }
+                    { name: "Home", href: "https://simplesequence.ai/" },
+                    { name: "Solutions", href: "https://simplesequence.ai/solutions" },
+                    { name: "Industries", href: "https://simplesequence.ai/industries" },
+                    { name: "Process", href: "https://simplesequence.ai/process" },
+                    { name: "Plans & Pricing", href: "https://simplesequence.ai/deployment" }
                   ].map((link) => (
                     <li key={link.name}>
                       <a 
@@ -86,9 +85,9 @@ export function Footer() {
               <MobileAccordion title="Company">
                 <ul className="flex flex-wrap gap-x-4 gap-y-1.5 md:gap-x-5">
                   {[
-                    { name: "Contact", href: "/contact" },
-                    { name: "Privacy", href: "/privacy" },
-                    { name: "Terms", href: "/terms" }
+                    { name: "Contact", href: "mailto:hello@simplesequence.ai" },
+                    { name: "Privacy", href: "https://simplesequence.ai/privacy" },
+                    { name: "Terms", href: "https://simplesequence.ai/terms" }
                   ].map((link) => (
                     <li key={link.name}>
                       <a 

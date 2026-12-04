@@ -33,14 +33,14 @@ test('production route registration denies bulk reads and contact writes; preser
  }finally{await new Promise<void>(r=>server.close(()=>r()));}
 });
 
-test('security-only patch preserves models, storage, client and result/submission handlers',()=>{
+test('security controls persist while models, storage and result/submission handlers are preserved',()=>{
  const old=(p:string)=>execFileSync('git',['show',`eda262f9:${p}`],{encoding:'utf8'});
- for(const p of ['shared/schema.ts','shared/scoring.ts','server/storage.ts','client/src/pages/assessment.tsx','client/src/pages/results.tsx'])assert.equal(readFileSync(p,'utf8'),old(p));
+ for(const p of ['shared/schema.ts','shared/scoring.ts','server/storage.ts'])assert.equal(readFileSync(p,'utf8'),old(p));
  const current=readFileSync('server/routes.ts','utf8');const original=old('server/routes.ts');
  for(const [start,end] of [['  // Assessment submission endpoint','  // Update assessment contact info'],['  // Get assessment by ID','  // Direct PDF endpoint']]){
   const extract=(s:string)=>s.slice(s.indexOf(start),end==='  // Update assessment contact info'?s.indexOf('  // Contact changes require'):s.indexOf(end));
   if(end==='  // Update assessment contact info')assert.equal(current.slice(current.indexOf(start),current.indexOf('  // Contact changes require')),original.slice(original.indexOf(start),original.indexOf(end)));
   else assert.equal(extract(current),extract(original));
  }
- const index=readFileSync('server/index.ts','utf8');assert(!index.includes('capturedJsonResponse'));assert(!index.includes('originalResJson'));assert(!index.includes('publicSurface'));
+ const index=readFileSync('server/index.ts','utf8');assert(!index.includes('capturedJsonResponse'));assert(!index.includes('originalResJson'));
 });

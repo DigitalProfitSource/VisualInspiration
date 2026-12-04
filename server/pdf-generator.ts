@@ -1,5 +1,6 @@
 import PDFDocument from "pdfkit";
 import { AssessmentResult } from "@shared/scoring";
+import { assessmentFocus, assessmentNarrative } from "@shared/report-presentation";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type PDFChunk = any;
@@ -67,6 +68,7 @@ function dividerLine(doc: InstanceType<typeof PDFDocument>, y: number): number {
 }
 
 export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buffer> {
+  data = { ...data, result: assessmentNarrative(data.result) };
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: "LETTER",
@@ -100,12 +102,7 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     };
 
     const fn = data.result.financialNarrative;
-    const bm = data.result.industryBenchmark ?? {
-      industryLabel: "service businesses",
-      captureStats: "Lead follow-up rate improved from 31% to 89% after closing speed gaps",
-      conversionStats: "Automated follow-up sequences recovered 20-35% of previously lost bookings",
-      compoundStats: "Automated review requests drove consistent 5-star growth month over month",
-    };
+    const focus = assessmentFocus(data.result);
 
     const pillarScores = [
       { name: "Capture", score: data.result.captureScore.score },
@@ -137,16 +134,14 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
 
     const gapRangeSuffix =
       data.result.gapBreakdown.totalLow > 0 && data.result.gapBreakdown.totalHigh > 0
-        ? ` (range: $${data.result.gapBreakdown.totalLow.toLocaleString()}–$${data.result.gapBreakdown.totalHigh.toLocaleString()}, ±${Math.round((data.result.gapBreakdown.confidenceBand ?? 0.25) * 100)}% confidence)`
+        ? ` (range: $${data.result.gapBreakdown.totalLow.toLocaleString()}–$${data.result.gapBreakdown.totalHigh.toLocaleString()}, ±${Math.round((data.result.gapBreakdown.confidenceBand ?? 0.25) * 100)}% model sensitivity range, not statistical confidence)`
         : "";
 
     const summaryText =
-      `This analysis maps friction across your three revenue pillars — Capture, Convert, and Compound — ` +
-      `based on the operational data provided by ${data.contactName}. We identified a total monthly ` +
-      `revenue gap of $${data.result.totalMonthlyGap.toLocaleString()}${gapRangeSuffix}, translating to ` +
-      `$${data.result.annualizedGap.toLocaleString()} in annual revenue currently slipping through ` +
-      `operational gaps. Your biggest drag is in ${weakest.name} (score: ${weakest.score}/100). ` +
-      `Below is the full breakdown — what's leaking, what it costs, and what closing even half the gap looks like.`;
+      `This planning report uses self-reported answers and model assumptions. It does not measure audited losses or promise recovered revenue. ` +
+      `The illustrative monthly gap is $${data.result.totalMonthlyGap.toLocaleString()}${gapRangeSuffix}, ` +
+      `or $${data.result.annualizedGap.toLocaleString()} annualized. The lowest-scoring area is ${weakest.name} ` +
+      `(${weakest.score}/100). Review these assumptions against actual business records before deciding what to implement.`;
 
     doc.fontSize(10).fillColor(C.dark).text(summaryText, LEFT, y, { width: FULL_WIDTH });
     y += doc.heightOfString(summaryText, { width: FULL_WIDTH }) + 12;
@@ -199,17 +194,19 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     ];
 
     const halfW = FULL_WIDTH / 2 - 8;
-    let col = 0;
-    let rowY = y;
-    for (const [label, value] of glanceItems) {
-      const x = col === 0 ? LEFT : LEFT + FULL_WIDTH / 2 + 8;
-      rowY = checkY(doc, rowY, 18);
-      doc.fontSize(8).fillColor(C.slate).text(label + ":", x, rowY, { width: halfW });
-      doc.fontSize(9).fillColor(C.dark).text(value, x + 90, rowY, { width: halfW - 90 });
-      if (col === 1) { rowY += 16; col = 0; } else col = 1;
+    for (let i = 0; i < glanceItems.length; i += 2) {
+      const row = glanceItems.slice(i, i + 2);
+      doc.fontSize(9);
+      const rowHeight = Math.max(16, ...row.map(([, value]) => doc.heightOfString(value, { width: halfW - 90 }) + 6));
+      y = checkY(doc, y, rowHeight);
+      row.forEach(([label, value], col) => {
+        const x = col === 0 ? LEFT : LEFT + FULL_WIDTH / 2 + 8;
+        doc.fontSize(8).fillColor(C.slate).text(label + ":", x, y, { width: 86 });
+        doc.fontSize(9).fillColor(C.dark).text(value, x + 90, y, { width: halfW - 90 });
+      });
+      y += rowHeight;
     }
-    if (col === 1) rowY += 16;
-    y = rowY + 12;
+    y += 12;
     y = dividerLine(doc, y);
 
     // ────────────────────────────────────────────────────────────────────────
@@ -359,7 +356,7 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     if (fn && fn.currentAnnualRevenue > 0) {
       y = sectionLabel(doc, y, "Section 4 — Revenue Snapshot: Current vs. Potential");
       doc.fontSize(9).fillColor(C.slate)
-         .text("Conservative projection: capturing 50% of identified monthly gap.", LEFT, y);
+         .text("Illustrative projection: capturing 50% of identified monthly gap.", LEFT, y);
       y += 14;
 
       const maxVal = Math.max(fn.currentAnnualRevenue, fn.potentialAnnualRevenue, 1);
@@ -374,11 +371,11 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
       drawBar(doc, LEFT + barW + 20, chartBaseY - potentialH, barW, potentialH, C.cyan);
 
       doc.fontSize(9).fillColor(C.slate).text("Current Annual Revenue", LEFT, chartBaseY + 4, { width: barW, align: "center" });
-      doc.fontSize(9).fillColor(C.slate).text("Potential w/ System (Conservative)", LEFT + barW + 20, chartBaseY + 4, { width: barW, align: "center" });
+      doc.fontSize(9).fillColor(C.slate).text("Potential w/ System (Illustrative)", LEFT + barW + 20, chartBaseY + 4, { width: barW, align: "center" });
       doc.fontSize(10).fillColor(C.dark).text(`$${fn.currentAnnualRevenue.toLocaleString()}`, LEFT, chartBaseY + 16, { width: barW, align: "center" });
       doc.fontSize(10).fillColor(C.primary).text(`$${fn.potentialAnnualRevenue.toLocaleString()}`, LEFT + barW + 20, chartBaseY + 16, { width: barW, align: "center" });
       doc.fontSize(9).fillColor(C.primary)
-         .text(`Conservative annual gain: +$${fn.conservativeAnnualGain.toLocaleString()}`, LEFT, chartBaseY + 30, { align: "center", width: FULL_WIDTH });
+         .text(`Illustrative annual gain: +$${fn.conservativeAnnualGain.toLocaleString()}`, LEFT, chartBaseY + 30, { align: "center", width: FULL_WIDTH });
       y = chartBaseY + 46;
       y = dividerLine(doc, y);
     }
@@ -396,7 +393,7 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
         gap: data.result.gapBreakdown.captureGap,
         gapLow: data.result.gapBreakdown.captureGapLow,
         gapHigh: data.result.gapBreakdown.captureGapHigh,
-        benchmarkNote: `Among ${bm.industryLabel}: ${bm.captureStats}.`,
+        benchmarkNote: "Scenario estimate based on your answers and model assumptions; not a measured customer outcome.",
       },
       {
         name: "Convert",
@@ -405,7 +402,7 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
         gap: data.result.gapBreakdown.convertGap,
         gapLow: data.result.gapBreakdown.convertGapLow,
         gapHigh: data.result.gapBreakdown.convertGapHigh,
-        benchmarkNote: `Among ${bm.industryLabel}: ${bm.conversionStats}.`,
+        benchmarkNote: "Scenario estimate based on your answers and model assumptions; not a measured customer outcome.",
       },
       {
         name: "Compound",
@@ -414,7 +411,7 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
         gap: data.result.gapBreakdown.compoundGap,
         gapLow: data.result.gapBreakdown.compoundGapLow,
         gapHigh: data.result.gapBreakdown.compoundGapHigh,
-        benchmarkNote: `Among ${bm.industryLabel}: ${bm.compoundStats}.`,
+        benchmarkNote: "Scenario estimate based on your answers and model assumptions; not a measured customer outcome.",
       },
     ];
 
@@ -422,7 +419,7 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
       y = checkY(doc, y, 100);
 
       // Pillar header bar
-      doc.rect(LEFT, y, FULL_WIDTH, 20).fill(color + "22");
+      doc.rect(LEFT, y, FULL_WIDTH, 20).fill(C.lightCyan);
       doc.fontSize(11).fillColor(color).text(name + `  (score: ${pillar.score}/100)`, LEFT + 8, y + 4);
       doc.fontSize(10).fillColor(color).text(`~$${gap.toLocaleString()}/mo gap`, LEFT + 8, y + 4, { align: "right", width: FULL_WIDTH - 16 });
       y += 24;
@@ -447,17 +444,17 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
         y = checkY(doc, y, 36);
         doc.rect(LEFT + 10, y, FULL_WIDTH - 20, 30).fill(C.lightCyan);
         doc.fontSize(8).fillColor(C.primary)
-           .text("FOUND MONEY POTENTIAL (one-time DBR campaign)", LEFT + 16, y + 5, { width: FULL_WIDTH - 32 });
+           .text("ILLUSTRATIVE ONE-TIME CAMPAIGN SCENARIO", LEFT + 16, y + 5, { width: FULL_WIDTH - 32 });
         doc.fontSize(9).fillColor(C.dark)
-           .text(`~$${fn.foundMoneyPotential.toLocaleString()} — one-time campaign value on your existing database. Not a monthly figure.`, LEFT + 16, y + 17, { width: FULL_WIDTH - 32 });
+           .text(`~$${fn.foundMoneyPotential.toLocaleString()} — modeled campaign scenario, not a measured or promised outcome.`, LEFT + 16, y + 17, { width: FULL_WIDTH - 32 });
         y += 38;
       }
 
       // Benchmark callout
       y = checkY(doc, y, 20);
       doc.fontSize(8).fillColor("#0891b2")
-         .text("[Industry benchmark] " + benchmarkNote, LEFT + 10, y, { width: FULL_WIDTH - 20 });
-      y += doc.heightOfString("[Industry benchmark] " + benchmarkNote, { width: FULL_WIDTH - 20 }) + 12;
+         .text("[Planning assumption] " + benchmarkNote, LEFT + 10, y, { width: FULL_WIDTH - 20 });
+      y += doc.heightOfString("[Planning assumption] " + benchmarkNote, { width: FULL_WIDTH - 20 }) + 12;
     }
     y = dividerLine(doc, y);
 
@@ -466,11 +463,11 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     // ────────────────────────────────────────────────────────────────────────
     if (fn) {
       y = sectionLabel(doc, y, "Section 6 — Scenario Analysis");
-      doc.fontSize(9).fillColor(C.slate).text("Conservative = 50% gap recovery. Full = 100%.", LEFT, y);
+      doc.fontSize(9).fillColor(C.slate).text("Illustrative = 50% gap recovery. Full = 100%.", LEFT, y);
       y += 14;
 
       const colW = FULL_WIDTH / 4;
-      const headers = ["Metric", "Current State", "Conservative (50%)", "Full Recovery (100%)"];
+      const headers = ["Metric", "Current State", "Illustrative (50%)", "Full Recovery (100%)"];
       const rows = [
         ["Monthly Revenue", `$${fn.currentMonthlyRevenue.toLocaleString()}`, `$${(fn.currentMonthlyRevenue + fn.conservativeMonthlyRecovery).toLocaleString()}`, `$${(fn.currentMonthlyRevenue + fn.fullMonthlyRecovery).toLocaleString()}`],
         ["Additional Monthly", "—", `+$${fn.conservativeMonthlyRecovery.toLocaleString()}`, `+$${fn.fullMonthlyRecovery.toLocaleString()}`],
@@ -500,14 +497,13 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     // SECTION 7 — 12-MONTH CUMULATIVE GAIN
     // ────────────────────────────────────────────────────────────────────────
     if (fn && fn.cumulativeGainByMonth.length === 12 && fn.conservativeMonthlyRecovery > 0) {
-      y = sectionLabel(doc, y, "Section 7 — 12-Month Projected Cumulative Gain (Conservative)");
+      y = sectionLabel(doc, y, "Section 7 — 12-Month Projected Cumulative Gain (Illustrative)");
 
       const chartH = 55;
       const maxCumulative = fn.cumulativeGainByMonth[11] || 1;
       const barW12 = Math.floor((FULL_WIDTH - 12) / 12);
+      y = checkY(doc, y, chartH + 42);
       const chartBaseY = y + chartH;
-
-      y = checkY(doc, y, chartH + 30);
       fn.cumulativeGainByMonth.forEach((v, i) => {
         const h = Math.max(2, Math.round((v / maxCumulative) * chartH));
         drawBar(doc, LEFT + i * barW12 + 1, chartBaseY - h, barW12 - 2, h, C.cyan);
@@ -516,8 +512,8 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
       doc.fontSize(8).fillColor(C.slate).text("Month 1", LEFT, chartBaseY + 4);
       doc.fontSize(8).fillColor(C.slate).text("Month 12", LEFT + FULL_WIDTH - 40, chartBaseY + 4);
       doc.fontSize(9).fillColor(C.primary)
-         .text(`12-month total: $${fn.conservativeAnnualGain.toLocaleString()}`, LEFT, chartBaseY + 4, { align: "right", width: FULL_WIDTH });
-      y = chartBaseY + 22;
+         .text(`12-month total: $${fn.conservativeAnnualGain.toLocaleString()}`, LEFT, chartBaseY + 17, { align: "right", width: FULL_WIDTH });
+      y = chartBaseY + 36;
       y = dividerLine(doc, y);
     }
 
@@ -525,11 +521,11 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     // SECTION 8 — COST OF INACTION
     // ────────────────────────────────────────────────────────────────────────
     if (fn) {
-      y = sectionLabel(doc, y, "Section 8 — Cost of Inaction");
+      y = sectionLabel(doc, y, "Section 8 — Model Equivalents (Not Observed Losses)");
 
       y = checkY(doc, y, 50);
       doc.rect(LEFT, y, FULL_WIDTH, 42).fill(C.lightCoral);
-      doc.fontSize(10).fillColor(C.slate).text("Every day this gap stays open costs:", LEFT + 10, y + 8);
+      doc.fontSize(10).fillColor(C.slate).text("Illustrative daily equivalent of the modeled gap:", LEFT + 10, y + 8);
       doc.fontSize(18).fillColor(C.coral).text(`$${fn.dailyCostOfInaction.toLocaleString()}/day`, LEFT + 10, y + 22);
       doc.fontSize(9).fillColor(C.slate)
          .text(`($${fn.totalMonthlyGap.toLocaleString()}/month)`, LEFT + 200, y + 26);
@@ -557,7 +553,7 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     if (fn) {
       y = sectionLabel(doc, y, "Section 9 — Long-Term Compounding Returns");
       doc.fontSize(9).fillColor(C.slate)
-         .text("Year 1 at conservative (50% gap); Years 2+ at full gap recovery as systems optimize.", LEFT, y);
+         .text("Illustrative assumption: 50% of the modeled gap in Year 1, then 100%. Not expected or guaranteed results.", LEFT, y);
       y += 14;
 
       const pColW = [80, 140, FULL_WIDTH - 80 - 140];
@@ -570,9 +566,9 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
       y += 18;
 
       for (const [timeframe, gain, basis] of [
-        ["Year 1", `$${fn.yearOneGain.toLocaleString()}`,   "Conservative (50% gap)"],
-        ["Year 3", `$${fn.yearThreeGain.toLocaleString()}`, "Yr 1 conservative, then full"],
-        ["Year 5", `$${fn.yearFiveGain.toLocaleString()}`,  "Yr 1 conservative, then full"],
+        ["Year 1", `$${fn.yearOneGain.toLocaleString()}`,   "Illustrative (50% gap)"],
+        ["Year 3", `$${fn.yearThreeGain.toLocaleString()}`, "Yr 1 at 50%, then 100% assumed"],
+        ["Year 5", `$${fn.yearFiveGain.toLocaleString()}`,  "Yr 1 at 50%, then 100% assumed"],
       ]) {
         y = checkY(doc, y, 16);
         doc.fontSize(10).fillColor(C.dark).text(timeframe, LEFT, y + 2, { width: pColW[0] });
@@ -583,8 +579,8 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
       y += 4;
       y = checkY(doc, y, 16);
       doc.fontSize(8).fillColor(C.slate)
-         .text("Year 3+ projections assume the system matures to full gap recovery as AI is optimized and the review flywheel compounds.", LEFT, y, { width: FULL_WIDTH });
-      y += doc.heightOfString("Year 3+ projections assume the system matures to full gap recovery as AI is optimized and the review flywheel compounds.", { width: FULL_WIDTH }) + 10;
+         .text("Later-year figures assume 100% of the modeled gap. This assumption is not supported by measured outcomes for your business.", LEFT, y, { width: FULL_WIDTH });
+      y += doc.heightOfString("Later-year figures assume 100% of the modeled gap. This assumption is not supported by measured outcomes for your business.", { width: FULL_WIDTH }) + 10;
       y = dividerLine(doc, y);
     }
 
@@ -595,9 +591,11 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
       y = sectionLabel(doc, y, "Section 10 — Your Blindspots");
       doc.fontSize(9).fillColor(C.slate);
       for (const blindspot of data.result.blindspots.slice(0, 6)) {
-        y = checkY(doc, y, 24);
+        doc.fontSize(9).fillColor(C.slate);
+        const h = doc.heightOfString("[!] " + blindspot, { width: FULL_WIDTH - 20 });
+        y = checkY(doc, y, h + 8);
         doc.text("[!] " + blindspot, LEFT + 10, y, { width: FULL_WIDTH - 20 });
-        y += 20;
+        y += h + 8;
       }
       y += 6;
       y = dividerLine(doc, y);
@@ -611,9 +609,11 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     y += 16;
     doc.fontSize(9).fillColor(C.slate);
     for (const action of data.result.actionPlan.quickWins) {
-      y = checkY(doc, y, 24);
+      doc.fontSize(9).fillColor(C.slate);
+      const h = doc.heightOfString("[+] " + action, { width: FULL_WIDTH - 20 });
+      y = checkY(doc, y, h + 8);
       doc.text("[+] " + action, LEFT + 10, y, { width: FULL_WIDTH - 20 });
-      y += 20;
+      y += h + 8;
     }
 
     y += 6;
@@ -621,9 +621,11 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     y += 16;
     doc.fontSize(9).fillColor(C.slate);
     for (const action of data.result.actionPlan.supportingActions) {
-      y = checkY(doc, y, 24);
-      doc.text([">"] + "  " + action, LEFT + 10, y, { width: FULL_WIDTH - 20 });
-      y += 20;
+      doc.fontSize(9).fillColor(C.slate);
+      const h = doc.heightOfString("> " + action, { width: FULL_WIDTH - 20 });
+      y = checkY(doc, y, h + 8);
+      doc.text("> " + action, LEFT + 10, y, { width: FULL_WIDTH - 20 });
+      y += h + 8;
     }
     y += 8;
     y = dividerLine(doc, y);
@@ -633,13 +635,13 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     // ────────────────────────────────────────────────────────────────────────
     y = sectionLabel(doc, y, "Section 12 — The Reality of DIY Implementation");
     doc.fontSize(9).fillColor(C.slate)
-       .text("Most businesses intend to implement these fixes but rarely finish them on their own.", LEFT, y, { width: FULL_WIDTH });
+       .text("Implementation time and support needs depend on existing tools and the scope selected.", LEFT, y, { width: FULL_WIDTH });
     y += 16;
 
     const diyItems = [
-      { title: "Time Investment", detail: "15–30 hrs of setup, testing, and troubleshooting" },
+      { title: "Time Investment", detail: "Setup and testing scoped to the chosen work" },
       { title: "Technical Complexity", detail: "API integrations, webhook logic, and ongoing maintenance required" },
-      { title: "Ongoing Overhead", detail: "Systems break; monitoring and updates never stop" },
+      { title: "Ongoing Overhead", detail: "Monitoring and support depend on your agreement" },
     ];
     const diyW = FULL_WIDTH / 3;
     y = checkY(doc, y, 52);
@@ -654,50 +656,13 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     // ────────────────────────────────────────────────────────────────────────
     // SECTION 13 — TIER RECOMMENDATION
     // ────────────────────────────────────────────────────────────────────────
-    y = sectionLabel(doc, y, "Section 13 — Recommended Solution");
-
-    y = checkY(doc, y, 100);
-    doc.rect(LEFT, y, FULL_WIDTH, 80).fill(C.lightPrimary);
-    doc.fontSize(9).fillColor(C.primary)
-       .text("RECOMMENDED BASED ON YOUR ANALYSIS", LEFT + 10, y + 10, { align: "center", width: FULL_WIDTH - 20 });
-    doc.fontSize(20).fillColor(C.dark)
-       .text(data.result.recommendedTier, LEFT + 10, y + 26, { align: "center", width: FULL_WIDTH - 20 });
-    doc.fontSize(9).fillColor(C.slate)
-       .text(data.result.tierReason, LEFT + 20, y + 52, { align: "center", width: FULL_WIDTH - 40 });
-    y += 90;
-
-    const tiers = [
-      {
-        name: "Foundation",
-        focus: "Capture pillar — the 24/7 AI Front Door (speed-to-lead, missed-call recovery, AI voice)",
-        ideal: "Lead capture and response speed are your primary friction point",
-      },
-      {
-        name: "Growth Architecture",
-        focus: "Capture + Convert (or + Compound) — the Invisible Sales Rep + Compounding Engine",
-        ideal: "Follow-up, no-show recovery, reviews, or DBR are where the dollars are leaking",
-      },
-      {
-        name: "Operating System",
-        focus: "Complete Sequential Revenue™ loop — all three pillars + AI Search Visibility",
-        ideal: "High volume, complex operations, or significant ad spend requiring full-system automation",
-      },
-    ];
-
-    for (const tier of tiers) {
-      y = checkY(doc, y, 80);
-      const isRec = tier.name === data.result.recommendedTier;
-      if (isRec) doc.rect(LEFT, y, FULL_WIDTH, 72).fill(C.lightCyan);
-      doc.rect(LEFT, y, FULL_WIDTH, 72).stroke(isRec ? C.primary : C.slate);
-
-      doc.fontSize(12).fillColor(isRec ? C.primary : C.dark)
-         .text(tier.name + (isRec ? "  [Recommended]" : ""), LEFT + 10, y + 10);
-      doc.fontSize(9).fillColor(C.slate).text(`Focus: ${tier.focus}`, LEFT + 10, y + 28, { width: FULL_WIDTH - 20 });
-      doc.text(`Best for: ${tier.ideal}`, LEFT + 10, y + 42, { width: FULL_WIDTH - 20 });
-      doc.fontSize(8).fillColor(C.primary)
-         .text("Discuss fit & investment: simplesequence.ai/book", LEFT + 10, y + 58, { width: FULL_WIDTH - 20 });
-      y += 80;
-    }
+    y = sectionLabel(doc, y, "Section 13 — Suggested Starting Point");
+    y = checkY(doc, y, 95);
+    doc.fontSize(14).fillColor(C.dark).text(focus.title, LEFT, y, { width: FULL_WIDTH });
+    y += 24;
+    const nextStepText = `${focus.description} This is a planning suggestion, not a package quote or promised outcome. Review current services and pricing at simplesequence.ai/deployment.`;
+    doc.fontSize(10).fillColor(C.slate).text(nextStepText, LEFT, y, { width: FULL_WIDTH });
+    y += doc.heightOfString(nextStepText, { width: FULL_WIDTH }) + 15;
     y = dividerLine(doc, y);
 
     // ────────────────────────────────────────────────────────────────────────
@@ -710,11 +675,11 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
     y += 22;
     doc.fontSize(10).fillColor(C.slate)
        .text(
-         "In 15 minutes, we'll confirm the gaps identified in this report, walk through which tier fits your situation, and give you a clear implementation roadmap — no obligation.",
+         "Spend 15 minutes with Cesar discussing one inquiry, booking, or follow-up problem and a practical starting point. Scope and costs are confirmed separately.",
          LEFT, y, { align: "center", width: FULL_WIDTH },
        );
     y += doc.heightOfString(
-      "In 15 minutes, we'll confirm the gaps identified in this report, walk through which tier fits your situation, and give you a clear implementation roadmap — no obligation.",
+      "Spend 15 minutes with Cesar discussing one inquiry, booking, or follow-up problem and a practical starting point. Scope and costs are confirmed separately.",
       { width: FULL_WIDTH },
     ) + 10;
     doc.fontSize(11).fillColor(C.primary)
@@ -724,7 +689,7 @@ export async function generateAssessmentPDF(data: PDFGeneratorData): Promise<Buf
        });
     y += 20;
     doc.fontSize(9).fillColor(C.slate)
-       .text("Or download your analysis and share it with your team at: simplesequence.ai/assessment", LEFT, y, {
+       .text("For assessment help: hello@simplesequence.ai", LEFT, y, {
          align: "center", width: FULL_WIDTH,
        });
 

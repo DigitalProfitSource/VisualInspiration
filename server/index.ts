@@ -3,10 +3,12 @@ import { registerRoutes } from "./routes";
 import { serveStatic, serveBotHtml } from "./static";
 import { createServer } from "http";
 import { isBot } from "./bot-detector";
+import { publicSurface } from "./public-surface";
 
 const app = express();
 const httpServer = createServer(app);
 app.disable("x-powered-by");
+app.use(publicSurface);
 
 declare module "http" {
   interface IncomingMessage {

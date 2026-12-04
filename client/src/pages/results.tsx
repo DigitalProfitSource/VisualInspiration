@@ -1,3 +1,5 @@
+import { AssessmentNotices } from "@/components/assessment-notices";
+import { assessmentFocus, assessmentNarrative } from "@shared/report-presentation";
 import { useEffect, useState, useRef } from "react";
 import { useLocation, useSearch, Link } from "wouter";
 import { motion, useInView } from "framer-motion";
@@ -199,7 +201,7 @@ function BusinessHealthDashboard({ result }: { result: { overallScore: number; c
         {/* Pillar breakdown */}
         <div className="flex-1 w-full space-y-5">
           <p className="text-xs text-slate-500 leading-relaxed">
-            This composite score reflects how effectively your business captures, converts, and compounds its revenue. The lower the score, the more recoverable revenue is being left on the table.
+            This score summarizes your answers using an assessment rubric. It is not a measured business-health rating or evidence of recoverable revenue.
           </p>
           <PillarBar name="Capture (Speed-to-Lead)" score={result.captureScore.score} delay={100} />
           <PillarBar name="Convert (Follow-Through)" score={result.convertScore.score} delay={250} />
@@ -210,7 +212,7 @@ function BusinessHealthDashboard({ result }: { result: { overallScore: number; c
   );
 }
 
-// ── Phase 2: Industry Benchmark Comparison ────────────────────────────────────
+// ── Phase 2: Illustrative Planning Comparison ────────────────────────────────────
 function BenchmarkBar({ label, userValue, benchmarkValue, format = 'percent', userLabel, benchmarkLabel }: {
   label: string;
   userValue: number;
@@ -264,7 +266,7 @@ function BenchmarkBar({ label, userValue, benchmarkValue, format = 'percent', us
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[10px] text-slate-500 w-16 flex-shrink-0">Industry</span>
+          <span className="text-[10px] text-slate-500 w-16 flex-shrink-0">Reference</span>
           <div className="flex-1 h-2.5 bg-[#1a2332] rounded-full overflow-hidden">
             <div
               className="h-full rounded-full bg-slate-500"
@@ -296,10 +298,10 @@ function IndustryBenchmarks({ result }: { result: { closeRate: number; monthlyLe
     <div className="rounded-2xl bg-[#080b10] border border-[#1a2332] p-6 md:p-8 relative overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/15 to-transparent" />
       <p className="text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-1">
-        Industry Benchmark Comparison
+        Illustrative Planning Comparison
       </p>
       <p className="text-xs text-slate-500 mb-6">
-        How you stack up against similar {result.industry || 'service'} businesses. Industry averages sourced from aggregated performance data across comparable operators.
+        Reference values below are built-in planning assumptions. They are not measured industry averages or verified customer results.
       </p>
       <div className="space-y-6">
         <BenchmarkBar
@@ -457,26 +459,12 @@ function PillarCard({
               </span>
             </div>
             <p className="text-sm text-slate-300 leading-relaxed mb-2">
-              Your dormant contact database generates an estimated{" "}
+              The model uses an illustrative value of{" "}
               <span className="font-mono font-bold text-cyan-400">~<AnimatedMoney value={foundMoneyPotential} /></span> per campaign.{" "}
-              {dbrDescription ?? "Targeted re-engagement campaigns turn past clients into referrals and repeat revenue."}
+              Review contact eligibility and permission before considering any re-engagement campaign.
             </p>
-            <div className="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-cyan-500/10">
-              <div className="text-center">
-                <p className="text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">Per Campaign</p>
-                <p className="text-sm font-mono font-bold text-cyan-300"><AnimatedMoney value={foundMoneyPotential} /></p>
-              </div>
-              <div className="text-center border-x border-cyan-500/10">
-                <p className="text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">Campaigns/yr</p>
-                <p className="text-sm font-mono font-bold text-cyan-300">3×</p>
-              </div>
-              <div className="text-center">
-                <p className="text-[9px] text-slate-500 uppercase tracking-wider mb-0.5">Annual Total</p>
-                <p className="text-sm font-mono font-bold text-cyan-300"><AnimatedMoney value={foundMoneyPotential * 3} /></p>
-              </div>
-            </div>
             <p className="text-xs text-slate-500 mt-3">
-              Funds your setup cost upfront. As campaigns compound, they supplement the monthly retainer — dormant leads become a recurring revenue stream.
+              This scenario does not establish that a campaign will pay for setup, cover a retainer, or produce recurring revenue.
             </p>
           </div>
         </div>
@@ -647,12 +635,8 @@ export default function Results() {
   }
 
   const fn = result.financialNarrative;
-  const bm = result.industryBenchmark ?? {
-    industryLabel: "service businesses",
-    captureStats: "Lead follow-up rate improved from 31% to 89% after closing speed gaps",
-    conversionStats: "Automated follow-up sequences recovered 20-35% of previously lost bookings",
-    compoundStats: "Automated review requests drove consistent 5-star growth month over month",
-  };
+  const focus = assessmentFocus(result);
+  const reportCopy = assessmentNarrative(result);
 
   const pillarScores = [
     { name: "Capture", score: result.captureScore.score, gap: result.gapBreakdown.captureGap },
@@ -664,38 +648,9 @@ export default function Results() {
 
   const calendarUrl = "https://api.leadconnectorhq.com/widget/booking/3thrLJtlhjEWrn7rrzMi";
 
-  const blueprintFeatures = [
-    "24/7 Website AI Chatbot",
-    "AI Voice Backup Receptionist",
-    "Instant SMS Text-Back on missed calls",
-    "Speed-to-lead engine (<60 seconds)",
-    "Omnichannel intake consolidation",
-    "250 AI Voice Minutes/mo",
-  ];
-
-  const growthFeatures = [
-    "Everything in Foundation, plus:",
-    "Proactive Quote / No-Show Recovery workflows",
-    "Smart Lead Triage & AI Qualification",
-    "90-Day Lead Nurture Sequences",
-    "Automated 5-Star Review Collection",
-    "Sentiment-based review routing (public vs. private)",
-    "500 AI Voice Minutes/mo",
-  ];
-
-  const operatingFeatures = [
-    "Everything in Growth Architecture, plus:",
-    'The "Found Money" DBR Campaign (30-day guarantee)',
-    "AI Search Visibility (ChatGPT, Perplexity, Google AI Overviews)",
-    "Machine-readable schema injection (JSON-LD)",
-    "Multi-platform reputation management",
-    "Database segmentation & lifecycle reactivation",
-    "1,000 AI Voice Minutes/mo",
-  ];
-
   const revenueSnapshotData = [
     { name: "Current Annual\nRevenue", value: fn?.currentAnnualRevenue ?? 0, fill: "#334155" },
-    { name: "Potential w/ System\n(Conservative)", value: fn?.potentialAnnualRevenue ?? 0, fill: "#22d3ee" },
+    { name: "Potential w/ System\n(Illustrative)", value: fn?.potentialAnnualRevenue ?? 0, fill: "#22d3ee" },
   ];
 
   const cumulativeChartData = (fn?.cumulativeGainByMonth ?? []).map((v, i) => ({
@@ -754,7 +709,8 @@ export default function Results() {
             <span className="text-slate-600">→</span>
             <span className="text-slate-500">Architect the Flow</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-2">The 30-minute audit below covers Steps 2–4.</p>
+          <p className="text-sm text-slate-300 mt-4 p-4 rounded-xl border border-cyan-500/25">Planning scenarios based on your answers and model assumptions. Dollar figures are not audited losses, measured customer outcomes, or promises of recovery.</p>
+          <p className="text-[11px] text-slate-500 mt-2">A 15-minute call with Cesar can help identify a practical next step. Detailed scope is agreed separately.</p>
         </motion.div>
 
         {/* === HERO: Gap + Health Score + Pain Echo === */}
@@ -774,7 +730,7 @@ export default function Results() {
               <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-10 mb-6">
                 {/* Left: gap number */}
                 <div className="flex-1">
-                  <p className="text-[10px] font-bold text-cyan-400/70 uppercase tracking-[0.25em] mb-2">Monthly Revenue Gap Identified</p>
+                  <p className="text-[10px] font-bold text-cyan-400/70 uppercase tracking-[0.25em] mb-2">Illustrative Monthly Revenue Gap</p>
                   <p className="text-5xl md:text-6xl font-mono font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-300 leading-none mb-1"
                     style={{ filter: 'drop-shadow(0 0 30px rgba(103,232,249,0.25))' }}>
                     <AnimatedMoney value={result.totalMonthlyGap} prefix="$" />
@@ -1055,7 +1011,7 @@ export default function Results() {
               {result.gapBreakdown.totalLow > 0 && result.gapBreakdown.totalHigh > 0 && (
                 <p className="text-xs text-slate-500 font-mono mb-1">
                   Range: ${result.gapBreakdown.totalLow.toLocaleString()} – ${result.gapBreakdown.totalHigh.toLocaleString()}
-                  <span className="text-slate-600"> (±{Math.round((result.gapBreakdown.confidenceBand ?? 0.25) * 100)}% confidence band)</span>
+                  <span className="text-slate-600"> (±{Math.round((result.gapBreakdown.confidenceBand ?? 0.25) * 100)}% model sensitivity range; not statistical confidence)</span>
                 </p>
               )}
               <p className="text-sm text-slate-400">
@@ -1092,7 +1048,7 @@ export default function Results() {
                       <p className="text-xs font-bold text-cyan-400 uppercase tracking-wider">+ DBR Campaign Layer</p>
                       <span className="text-[10px] font-semibold text-cyan-500/60 bg-cyan-500/10 px-2 py-0.5 rounded-full">{fn.dbrCampaignFrame} · {fn.dbrCampaignsPerYear}x/yr</span>
                     </div>
-                    <p className="text-[11px] text-slate-500">{fn.dbrDescription}</p>
+                    <p className="text-[11px] text-slate-500">Modeled scenario only. Review contact eligibility, permission, and observed results before estimating campaign revenue.</p>
                   </div>
                   <div className="text-right">
                     <p className="font-mono font-bold text-cyan-300">
@@ -1120,7 +1076,7 @@ export default function Results() {
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/15 to-transparent" />
               <p className="text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-2">Revenue Snapshot — Current vs. Potential</p>
               <p className="text-xs text-slate-500 mb-6">
-                Conservative projection assumes capturing 50% of the identified monthly gap.
+                Illustrative assumption: 50% of the modeled gap. This is not an expected or verified outcome.
               </p>
               <div className="flex items-end justify-center gap-2 mb-2 text-sm font-mono font-bold text-cyan-400">
                 +<AnimatedMoney value={fn.conservativeAnnualGain} />/yr potential
@@ -1182,35 +1138,35 @@ export default function Results() {
 
           <PillarCard
             title="Capture"
-            pillar={result.captureScore}
+            pillar={reportCopy.captureScore}
             icon={<Eye size={20} className="text-cyan-400" />}
-            description="Speed-to-lead is the #1 predictor of conversion. Research shows 78% of customers go with whoever responds first."
+            description="Review response time and inquiry handling. The estimated impact below uses your answers and model assumptions."
             monthlyImpact={result.gapBreakdown.captureGap}
             calcFormula={result.gapBreakdown.captureCalc}
             calcLabel="Capture Gap = Unavailable leads × Speed loss rate × Avg job value"
-            benchmarkNote={`Among ${bm.industryLabel}: ${bm.captureStats}.`}
+            benchmarkNote="Scenario estimate based on your answers and assessment assumptions; not a measured customer outcome."
           />
 
           <PillarCard
             title="Conversion"
-            pillar={result.convertScore}
+            pillar={reportCopy.convertScore}
             icon={<Target size={20} className="text-cyan-400" />}
-            description="Most revenue isn't lost at first contact — it's lost in the days and weeks after when no one follows up."
+            description="Review follow-up on open inquiries, quotes, and appointments. This estimate is a scenario, not a measurement of lost sales."
             monthlyImpact={result.gapBreakdown.convertGap}
             calcFormula={result.gapBreakdown.convertCalc}
             calcLabel="Conversion Gap = (No-show losses) + (Quote follow-up losses) — full math below"
-            benchmarkNote={`Among ${bm.industryLabel}: ${bm.conversionStats}.`}
+            benchmarkNote="Scenario estimate based on your answers and assessment assumptions; not a measured customer outcome."
           />
 
           <PillarCard
             title="Reviews & Reputation"
-            pillar={result.compoundScore}
+            pillar={reportCopy.compoundScore}
             icon={<TrendingUp size={20} className="text-cyan-400" />}
-            description="Every 5-star review generates future leads passively. This monthly gap reflects ongoing revenue lost to reputation drag — leads who chose a competitor with more reviews and trust signals. Closing this funds your monthly retainer by growing inbound leads organically."
+            description="Review honest feedback requests and customer follow-up. The modeled figure does not establish that reviews caused lost or additional revenue."
             monthlyImpact={result.gapBreakdown.compoundGap}
             calcFormula={result.gapBreakdown.compoundCalc}
             calcLabel="Reviews Gap = Monthly leads × Reputation drag rate × Close rate × Avg job value"
-            benchmarkNote={`Among ${bm.industryLabel}: ${bm.compoundStats}.`}
+            benchmarkNote="Scenario estimate based on your answers and assessment assumptions; not a measured customer outcome."
             foundMoneyPotential={fn?.foundMoneyPotential}
             dbrCampaignFrame={fn?.dbrCampaignFrame}
             dbrDescription={fn?.dbrDescription}
@@ -1240,16 +1196,16 @@ export default function Results() {
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-semibold">AI Search Visibility</span>
                   </div>
                   <h3 className="text-lg font-heading font-bold text-white mb-2">
-                    Customers are asking ChatGPT, Perplexity & Google AI who to hire — and you're not in the answer.
+                    AI visibility needs a separate review.
                   </h3>
                   <p className="text-sm text-slate-400 leading-relaxed mb-4">
-                    The way customers find service businesses has permanently changed. Before they visit your website, they're asking AI engines: <em className="text-slate-300">"Best HVAC company near me"</em> or <em className="text-slate-300">"Who has the best reviews for roofing in [city]?"</em> — and getting a named recommendation back. If your business isn't machine-readable, you're being cut out of a growing slice of inbound demand that your competitors are quietly capturing.
+                    This assessment does not query live AI recommendations. Your answers may suggest a need to review your public business information, but they do not establish whether an AI assistant recommends you.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
                     {[
-                      { label: "ChatGPT / Claude / Gemini", detail: "Your business needs structured data (JSON-LD schema) so AI engines can read, cite, and recommend you." },
-                      { label: "Google AI Overviews", detail: "Google's AI answers are replacing Page 1 clicks. Without schema markup, you're not in the answer box." },
-                      { label: "Perplexity & Voice AI", detail: "These engines pull from structured signals, not just SEO rankings. Different game, different rules." },
+                      { label: "ChatGPT / Claude / Gemini", detail: "Review whether your website clearly describes your business and services." },
+                      { label: "Google AI Overviews", detail: "Review your public search and business-profile information separately." },
+                      { label: "Perplexity & Voice AI", detail: "A separate, dated review is needed to examine actual recommendations." },
                     ].map(item => (
                       <div key={item.label} className="rounded-lg bg-amber-950/20 border border-amber-500/10 p-3">
                         <p className="text-xs font-semibold text-amber-300 mb-1">{item.label}</p>
@@ -1258,7 +1214,7 @@ export default function Results() {
                     ))}
                   </div>
                   <p className="text-xs text-slate-500">
-                    <span className="text-amber-400 font-semibold">We fix this with Operating System.</span> Machine-readable schema injection (JSON-LD), AI-optimized business citations, and a structured presence that makes you recommendable by every major AI engine.
+                    Clear public information and relevant structured data are service deliverables, not guarantees of rankings, citations, or AI recommendations.
                   </p>
                 </div>
               </div>
@@ -1287,14 +1243,14 @@ export default function Results() {
             <div className="rounded-2xl bg-[#080b10] border border-[#1a2332] p-6 md:p-8 relative overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/15 to-transparent" />
               <p className="text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-1">What Closing the Gap Looks Like</p>
-              <p className="text-xs text-slate-500 mb-5">Our projections use the conservative scenario — capturing just 50% of the identified gap.</p>
+              <p className="text-xs text-slate-500 mb-5">Our projections use the illustrative scenario — capturing just 50% of the identified gap.</p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm min-w-[480px]">
                   <thead>
                     <tr className="border-b border-[#1a2332]">
                       <th className="text-left text-[10px] font-bold text-slate-500 uppercase tracking-wider pb-3">Metric</th>
                       <th className="text-right text-[10px] font-bold text-slate-500 uppercase tracking-wider pb-3">Current State</th>
-                      <th className="text-right text-[10px] font-bold text-cyan-400 uppercase tracking-wider pb-3">Conservative (50%)</th>
+                      <th className="text-right text-[10px] font-bold text-cyan-400 uppercase tracking-wider pb-3">Illustrative (50%)</th>
                       <th className="text-right text-[10px] font-bold text-cyan-300 uppercase tracking-wider pb-3">Full Recovery (100%)</th>
                     </tr>
                   </thead>
@@ -1334,7 +1290,7 @@ export default function Results() {
           >
             <div className="rounded-2xl bg-[#080b10] border border-[#1a2332] p-6 md:p-8 relative overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/15 to-transparent" />
-              <p className="text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-1">12-Month Projected Cumulative Gain (Conservative)</p>
+              <p className="text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-1">12-Month Projected Cumulative Gain (Illustrative)</p>
               <p className="text-xs text-slate-500 mb-5">Month-by-month accumulated recovery at 50% of identified gap.</p>
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={cumulativeChartData} barCategoryGap="20%">
@@ -1375,26 +1331,26 @@ export default function Results() {
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#e74c3c]/20 to-transparent" />
               <p className="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                 <TrendingDown size={14} className="text-[#e07060]" />
-                The Cost of Inaction
+                Modeled Scenario to Review
               </p>
 
               <div className="rounded-xl border border-[#e74c3c]/25 bg-[#e74c3c]/05 p-5 mb-6">
                 <DailyCostCounter dailyCost={fn.dailyCostOfInaction} />
                 <p className="text-sm text-slate-400 mt-2">
-                  That's <AnimatedMoney value={fn.totalMonthlyGap} className="font-mono font-semibold text-slate-300" /> per month in revenue that should be yours.
+                  That's <AnimatedMoney value={fn.totalMonthlyGap} className="font-mono font-semibold text-slate-300" /> per month in this model. This is not a measurement of revenue you lost or can recover.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div className="rounded-xl border border-[#e74c3c]/20 bg-[#e74c3c]/05 p-5">
-                  <p className="text-[10px] font-bold text-[#e07060] uppercase tracking-wider mb-3">Doing Nothing</p>
+                  <p className="text-[10px] font-bold text-[#e07060] uppercase tracking-wider mb-3">Areas to Investigate</p>
                   <ul className="space-y-2.5">
                     {[
-                      "Revenue continues to leak",
-                      "Competitors answer first and win the job",
-                      "Follow-up stays manual and inconsistent",
-                      "Past customers stay dormant",
-                      "Reputation growth stays slow",
+                      "Check where inquiries may be missed",
+                      "Review response speed and customer choices",
+                      "Check follow-up consistency",
+                      "Review permission for customer follow-up",
+                      "Review how honest feedback is requested",
                     ].map((item, i) => (
                       <li key={i} className="text-sm text-slate-500 flex items-start gap-2">
                         <span className="text-[#e07060]/60 mt-0.5 flex-shrink-0">–</span>
@@ -1404,14 +1360,14 @@ export default function Results() {
                   </ul>
                 </div>
                 <div className="rounded-xl border border-cyan-500/20 bg-cyan-950/10 p-5">
-                  <p className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider mb-3">With the Gap Closed</p>
+                  <p className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider mb-3">Potential Work, Subject to Scope</p>
                   <ul className="space-y-2.5">
                     {[
-                      "Revenue gap captured",
-                      "Every lead answered in under 60 seconds",
-                      "Pipeline works itself automatically",
-                      "Dormant database generates found money",
-                      "5-star reviews compound automatically",
+                      "Measure actual outcomes before estimating gains",
+                      "Agree and test a response-time target",
+                      "Define automation and human handoff responsibilities",
+                      "Contact eligible past customers with appropriate permission",
+                      "Request honest feedback without filtering by sentiment",
                     ].map((item, i) => (
                       <li key={i} className="text-sm text-slate-300 flex items-start gap-2">
                         <CheckCircle size={13} className="text-cyan-400/60 mt-0.5 flex-shrink-0" />
@@ -1422,7 +1378,7 @@ export default function Results() {
                 </div>
               </div>
 
-              <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-3">Cumulative revenue left on the table</p>
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-3">Cumulative model equivalents</p>
               <div className="grid grid-cols-3 gap-4">
                 {[
                   { label: "6 Months", value: fn.sixMonthInactionCost },
@@ -1452,7 +1408,7 @@ export default function Results() {
             <div className="rounded-2xl bg-[#080b10] border border-[#1a2332] p-6 md:p-8 relative overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/15 to-transparent" />
               <p className="text-[11px] font-bold text-cyan-400 uppercase tracking-[0.2em] mb-1">Long-Term Compounding Returns</p>
-              <p className="text-xs text-slate-500 mb-5">Year 1 at conservative (50%), Years 2+ at full gap recovery as systems optimize.</p>
+              <p className="text-xs text-slate-500 mb-5">Illustrative scenario: 50% of the modeled gap in Year 1 and 100% in later years. These are assumptions, not expected results.</p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm min-w-[380px]">
                   <thead>
@@ -1466,23 +1422,23 @@ export default function Results() {
                     <tr>
                       <td className="py-3 text-slate-300 font-semibold">Year 1</td>
                       <td className="py-3 text-right font-mono font-bold text-cyan-400"><AnimatedMoney value={fn.yearOneGain} /></td>
-                      <td className="py-3 text-right text-slate-500 text-xs">Conservative (50% gap)</td>
+                      <td className="py-3 text-right text-slate-500 text-xs">Illustrative (50% gap)</td>
                     </tr>
                     <tr>
                       <td className="py-3 text-slate-300 font-semibold">Year 3</td>
                       <td className="py-3 text-right font-mono font-bold text-cyan-400"><AnimatedMoney value={fn.yearThreeGain} /></td>
-                      <td className="py-3 text-right text-slate-500 text-xs">Yr 1 conservative, then full</td>
+                      <td className="py-3 text-right text-slate-500 text-xs">Yr 1 at 50%, then 100% assumed</td>
                     </tr>
                     <tr>
                       <td className="py-3 text-slate-300 font-semibold">Year 5</td>
                       <td className="py-3 text-right font-mono font-bold text-cyan-400"><AnimatedMoney value={fn.yearFiveGain} /></td>
-                      <td className="py-3 text-right text-slate-500 text-xs">Yr 1 conservative, then full</td>
+                      <td className="py-3 text-right text-slate-500 text-xs">Yr 1 at 50%, then 100% assumed</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p className="text-xs text-slate-500 mt-4">
-                Year 3+ projections assume the system matures to full gap recovery as AI is optimized and the review flywheel compounds.
+                Later-year figures assume 100% of the modeled gap. This assumption is not supported by measured outcomes for your business.
               </p>
             </div>
           </motion.div>
@@ -1498,9 +1454,9 @@ export default function Results() {
           >
             <h2 className="text-2xl font-heading font-bold text-white mb-4">Your Blindspots</h2>
             <GlassCard className="p-6 border-cyan-500/10 bg-slate-900/40">
-              <p className="text-sm text-slate-400 mb-4">These are the friction points most likely costing you revenue right now:</p>
+              <p className="text-sm text-slate-400 mb-4">Use these prompts to check the assessment against your actual processes:</p>
               <ul className="space-y-3">
-                {result.blindspots.map((spot, i) => (
+                {reportCopy.blindspots.map((spot, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
                     <AlertTriangle size={16} className="text-cyan-400/70 mt-0.5 flex-shrink-0" />
                     {spot}
@@ -1531,7 +1487,7 @@ export default function Results() {
                 Quick Wins (First 7–14 Days)
               </h3>
               <div className="space-y-3">
-                {result.actionPlan.quickWins.map((action, i) => (
+                {reportCopy.actionPlan.quickWins.map((action, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <CheckCircle size={16} className="text-cyan-400 mt-0.5 flex-shrink-0" />
                     <p className="text-sm text-slate-300 leading-relaxed">{action}</p>
@@ -1546,7 +1502,7 @@ export default function Results() {
                 Supporting Actions (Rest of 30 Days)
               </h3>
               <div className="space-y-3">
-                {result.actionPlan.supportingActions.map((action, i) => (
+                {reportCopy.actionPlan.supportingActions.map((action, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <CheckCircle size={16} className="text-slate-500 mt-0.5 flex-shrink-0" />
                     <p className="text-sm text-slate-400 leading-relaxed">{action}</p>
@@ -1559,12 +1515,12 @@ export default function Results() {
           {/* === SECTION 12: DIY REALITY === */}
           <GlassCard className="p-6 border-slate-700/50 bg-slate-900/30">
             <h3 className="text-xl font-heading font-bold text-white mb-2">The Reality of DIY Implementation</h3>
-            <p className="text-slate-400 text-sm mb-6">Most businesses intend these fixes but never finish.</p>
+            <p className="text-slate-400 text-sm mb-6">Implementation time and support needs depend on your existing systems and the scope you choose.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="text-center bg-slate-900/50 rounded-xl p-6 border border-slate-800">
                 <Clock size={20} className="text-cyan-400/60 mx-auto mb-3" />
                 <p className="text-sm font-bold text-white uppercase tracking-wider mb-2">Time Investment</p>
-                <p className="text-2xl font-mono font-bold text-cyan-400 mb-1">15–30 hrs</p>
+                <p className="text-2xl font-mono font-bold text-cyan-400 mb-1">Scope-dependent</p>
                 <p className="text-xs text-slate-500">setup &amp; troubleshooting</p>
               </div>
               <div className="text-center bg-slate-900/50 rounded-xl p-6 border border-slate-800">
@@ -1576,108 +1532,25 @@ export default function Results() {
               <div className="text-center bg-slate-900/50 rounded-xl p-6 border border-slate-800">
                 <RefreshCw size={20} className="text-cyan-400/60 mx-auto mb-3" />
                 <p className="text-sm font-bold text-white uppercase tracking-wider mb-2">Ongoing Overhead</p>
-                <p className="text-2xl font-mono font-bold text-cyan-400 mb-1">Constant</p>
+                <p className="text-2xl font-mono font-bold text-cyan-400 mb-1">As agreed</p>
                 <p className="text-xs text-slate-500">maintenance &amp; monitoring</p>
               </div>
             </div>
           </GlassCard>
         </motion.div>
 
-        {/* === SECTION 13: TIER RECOMMENDATION === */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="space-y-6 mb-12"
-        >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
-            <div>
-              <h2 className="text-2xl font-heading font-bold text-white mb-2">Your Prioritized Opportunities</h2>
-              <p className="text-sm text-slate-400">
-                Based on your <span className="text-white font-semibold">{weakestByScore.name}</span> score of{" "}
-                <span className="font-mono text-cyan-400">{weakestByScore.score}/100</span> and a{" "}
-                <span className="font-mono text-cyan-400">${weakestByGap.gap.toLocaleString()}/mo</span> gap in{" "}
-                <span className="text-white font-semibold">{weakestByGap.name}</span>, here's where SimpleSequence fits.
-              </p>
+        <section className="mb-12" aria-labelledby="next-step-heading">
+          <GlassCard className="p-6 md:p-8 space-y-4" data-testid="card-bottom-ctas">
+            <h2 id="next-step-heading" className="text-2xl font-heading text-white">Choose a practical next step</h2>
+            <p className="text-cyan-300">Suggested focus: {focus.title}</p>
+            <p className="text-slate-400">{focus.description} This is a planning suggestion based on your answers, not a package quote or promised outcome.</p>
+            <div className="flex flex-wrap gap-4">
+              <a href="https://simplesequence.ai/deployment" className="text-cyan-300 underline">View current services and pricing</a>
+              <a href="https://simplesequence.ai/book" className="text-cyan-300 underline" data-testid="button-book-strategy-call">Discuss a starting point with Cesar</a>
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <TierCard
-              tier="Foundation"
-              description="Stop the bleed. We install the 24/7 AI Front Door — every inquiry answered in under 60 seconds, every missed call recovered, every channel consolidated into one inbox."
-              features={blueprintFeatures}
-              isRecommended={result.recommendedTier === 'Foundation'}
-              reason={result.recommendedTier === 'Foundation' ? result.tierReason : undefined}
-            />
-            <TierCard
-              tier="Growth Architecture"
-              description="Turn leads into booked revenue. We install the Invisible Sales Rep + Compounding Engine — automated follow-up, no-show recovery, quote chasing, and 5-star review collection running on autopilot."
-              features={growthFeatures}
-              isRecommended={result.recommendedTier === 'Growth Architecture'}
-              reason={result.recommendedTier === 'Growth Architecture' ? result.tierReason : undefined}
-            />
-            <TierCard
-              tier="Operating System"
-              description="Complete operational transformation. The entire Sequential Revenue™ loop — Capture, Convert, Compound — plus AI Search Visibility for ChatGPT, Perplexity, and Google AI Overviews, and the Found-Money DBR Campaign."
-              features={operatingFeatures}
-              isRecommended={result.recommendedTier === 'Operating System'}
-              reason={result.recommendedTier === 'Operating System' ? result.tierReason : undefined}
-            />
-          </div>
-        </motion.div>
-
-        {/* === SECTION 14: FINAL CTA — "FOUND MONEY" GUARANTEE === */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35 }}
-          className="mb-12"
-        >
-          <GlassCard className="p-8 md:p-10 border-cyan-500/30 bg-gradient-to-br from-cyan-950/30 to-slate-900/50 relative overflow-hidden" data-testid="card-bottom-ctas">
-            {/* Guarantee badge */}
-            <div className="absolute top-0 right-0 px-4 py-2 rounded-bl-xl bg-cyan-500 text-black text-[10px] font-bold uppercase tracking-[0.2em] shadow-[0_0_20px_rgba(103,232,249,0.3)]">
-              Risk-Reversed Offer
-            </div>
-
-            <div className="text-center max-w-3xl mx-auto">
-              <p className="text-[11px] font-bold text-cyan-400/80 uppercase tracking-[0.3em] mb-3">Our Guarantee</p>
-              <h3 className="text-3xl md:text-4xl font-heading font-bold text-white mb-5 leading-tight">
-                The &ldquo;Found Money&rdquo; Guarantee
-              </h3>
-              <p className="text-base md:text-lg text-slate-300 mb-6 leading-relaxed">
-                Within your first 30 days on SimpleSequence, we run a targeted Database Reactivation campaign on your existing contacts. <span className="text-white font-semibold">If we don&rsquo;t uncover enough revenue opportunities to meaningfully offset your setup and first month&rsquo;s fees, we&rsquo;ll run a second full reactivation campaign at no additional service cost.</span>
-              </p>
-              <p className="text-sm text-slate-400 mb-8 italic">
-                You get a system designed to turn past customers into new cash flow &mdash; without increasing your ad spend.
-              </p>
-
-              <a href={calendarUrl} target="_blank" rel="noopener noreferrer">
-                <GlassButton
-                  className="w-full md:w-auto min-w-[340px] bg-cyan-500 hover:bg-cyan-400 text-black text-lg font-bold py-5 px-10 rounded-xl shadow-[0_0_30px_rgba(103,232,249,0.35)]"
-                  data-testid="button-book-strategy-call"
-                >
-                  <Calendar size={20} className="mr-2" />
-                  Claim My Revenue Recovery Plan
-                  <ArrowRight size={20} className="ml-2" />
-                </GlassButton>
-              </a>
-
-              <p className="text-xs text-slate-500 mt-4">
-                30-minute Revenue Recovery Audit · No pitch deck · Walk away with a written plan either way
-              </p>
-
-              {contactEmail && (
-                <div className="mt-8 pt-6 border-t border-slate-800/60">
-                  <p className="text-xs text-slate-500">
-                    <CheckCircle size={12} className="inline text-cyan-400/60 mr-1" />
-                    Results also emailed to {contactEmail}
-                  </p>
-                </div>
-              )}
-            </div>
+            {contactEmail && <p className="text-sm text-slate-400">Email copy requested for {contactEmail}. For delivery help, email hello@simplesequence.ai.</p>}
           </GlassCard>
-        </motion.div>
+        </section>
 
         {/* Disclaimer */}
         <motion.div
@@ -1688,7 +1561,7 @@ export default function Results() {
         >
           <p className="text-[11px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2">Important Disclaimer</p>
           <p className="text-xs text-slate-500 leading-relaxed">
-            The revenue gap figures, scores, and projections in this report are forward-looking estimates generated from your self-reported inputs and industry benchmark data for businesses in your category. They represent <em>potential opportunities identified through this assessment</em> — not guaranteed results or promises of income. Actual outcomes depend on implementation quality, team execution, market conditions, competitive environment, seasonality, and other factors unique to your business that this assessment cannot fully account for. SimpleSequence LLC makes no representation or warranty that you will recover the revenue gaps identified, achieve the projections shown, or replicate any results described. All figures should be treated as planning benchmarks, not financial forecasts. This report does not constitute financial, legal, or business advice. Past performance of other businesses using similar systems is not indicative of your individual results.
+            The revenue gap figures, scores, and projections in this report are forward-looking estimates generated from your self-reported inputs and assessment assumptions. They represent <em>potential opportunities identified through this assessment</em> — not guaranteed results or promises of income. Actual outcomes depend on implementation quality, team execution, market conditions, competitive environment, seasonality, and other factors unique to your business that this assessment cannot fully account for. SimpleSequence LLC makes no representation or warranty that you will recover the revenue gaps identified, achieve the projections shown, or replicate any results described. All figures should be treated as planning benchmarks, not financial forecasts. This report does not constitute financial, legal, or business advice. The reference scenarios do not establish outcomes achieved by other customers.
           </p>
         </motion.div>
 
@@ -1708,6 +1581,7 @@ export default function Results() {
           </Link>
         </motion.div>
       </main>
+      <AssessmentNotices />
     </div>
   );
 }
@@ -1716,7 +1590,7 @@ function DailyCostCounter({ dailyCost }: { dailyCost: number }) {
   const { value, ref } = useCountUp(dailyCost, 1200);
   return (
     <div ref={ref}>
-      <p className="text-sm text-slate-400 mb-1">Every day this gap stays open costs</p>
+      <p className="text-sm text-slate-400 mb-1">Illustrative daily equivalent</p>
       <p className="text-4xl font-mono font-bold" style={{ color: "#e07060" }}>
         ${value > 0 ? value.toLocaleString() : dailyCost.toLocaleString()}
       </p>

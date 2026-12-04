@@ -1,3 +1,4 @@
+import { assessmentFocus } from "@shared/report-presentation";
 interface AssessmentEmailData {
   contactName: string;
   businessName: string;
@@ -23,9 +24,16 @@ interface AssessmentEmailData {
 }
 
 export function generateAssessmentEmailHTML(data: AssessmentEmailData): string {
-  const calendarLink = "https://api.leadconnectorhq.com/widget/booking/3thrLJtlhjEWrn7rrzMi";
+  // Withdraw legacy outcome/statistical claims from generated narrative; retain scores and amounts.
+  data = { ...data,
+    blindspots: ["Review response coverage, follow-up handoffs, and permission for customer outreach against actual records."],
+    quickWins: ["Map one customer journey and identify human handoff points.", "Agree scope, permissions, and a measurable success criterion before activation."],
+    supportingActions: ["Check existing integrations and test with labeled test data before customer-facing automation."],
+  };
+  const calendarLink = "https://simplesequence.ai/book";
   
   const firstName = data.contactName.split(" ")[0];
+  const focus = assessmentFocus({ captureScore: {score: data.captureScore}, convertScore: {score: data.convertScore}, compoundScore: {score: data.compoundScore} });
 
   const scoreColor = (score: number) => score >= 70 ? '#22c55e' : score >= 40 ? '#eab308' : '#ef4444';
   
@@ -63,7 +71,7 @@ export function generateAssessmentEmailHTML(data: AssessmentEmailData): string {
               <p style="margin: 0 0 16px; font-size: 16px; color: #e2e8f0;">Hi ${firstName},</p>
               <p style="margin: 0; font-size: 16px; color: #94a3b8; line-height: 1.6;">
                 Thank you for completing the Sequential Revenue™ Friction Analysis for <strong style="color: #ffffff;">${data.businessName}</strong>. 
-                Here's your personalized breakdown of where friction is slowing your revenue across the three pillars.
+                This planning report uses your answers and model assumptions. It does not establish audited losses, customer outcomes, or guaranteed revenue recovery.
               </p>
             </td>
           </tr>
@@ -185,9 +193,9 @@ export function generateAssessmentEmailHTML(data: AssessmentEmailData): string {
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%); border-radius: 12px;">
                 <tr>
                   <td style="padding: 24px;">
-                    <p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.5px;">Recommended Solution</p>
-                    <p style="margin: 0 0 12px; font-size: 22px; font-weight: 700; color: #ffffff;">${data.recommendedTier} Tier</p>
-                    <p style="margin: 0; font-size: 14px; color: rgba(255,255,255,0.9); line-height: 1.5;">${data.tierReason}</p>
+                    <p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.5px;">Suggested Starting Point</p>
+                    <p style="margin: 0 0 12px; font-size: 22px; font-weight: 700; color: #ffffff;">${focus.title}</p>
+                    <p style="margin: 0; font-size: 14px; color: rgba(255,255,255,0.9); line-height: 1.5;">${focus.description} This is a planning suggestion, not a package quote or promised outcome.</p>
                   </td>
                 </tr>
               </table>
@@ -200,9 +208,9 @@ export function generateAssessmentEmailHTML(data: AssessmentEmailData): string {
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background: linear-gradient(135deg, #18181b 0%, #1e293b 100%); border-radius: 12px; border: 1px solid rgba(103, 232, 249, 0.3);">
                 <tr>
                   <td style="padding: 30px; text-align: center;">
-                    <p style="margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #ffffff;">Ready to Close Your Revenue Gaps?</p>
+                    <p style="margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #ffffff;">Discuss a practical next step</p>
                     <p style="margin: 0 0 24px; font-size: 14px; color: #94a3b8; line-height: 1.5;">
-                      Let's discuss how to implement these fixes with AI-powered automation — without the DIY headaches.
+                      Talk with Cesar about one problem and a practical starting point. Scope and costs are confirmed separately.
                     </p>
                     <a href="${calendarLink}" target="_blank" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%); color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; border-radius: 8px;">
                       Book a Discovery Call
@@ -221,6 +229,7 @@ export function generateAssessmentEmailHTML(data: AssessmentEmailData): string {
                   <td style="text-align: center;">
                     <p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #67E8F9;">SimpleSequence</p>
                     <p style="margin: 0; font-size: 12px; color: #64748b;">AI Implementation Advisory for Service Businesses</p>
+                    <p style="font-size:12px;color:#94a3b8"><a href="https://simplesequence.ai/privacy" style="color:#67E8F9">Privacy</a> · <a href="https://simplesequence.ai/terms" style="color:#67E8F9">Terms</a> · <a href="mailto:hello@simplesequence.ai" style="color:#67E8F9">Contact</a></p>
                     <p style="margin: 16px 0 0; font-size: 11px; color: #475569;">
                       This assessment was generated based on the information you provided. Actual results may vary.
                     </p>
