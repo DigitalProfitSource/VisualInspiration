@@ -461,7 +461,7 @@ function PillarCard({
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">DBR Campaign Engine</span>
               <span className="text-[10px] font-semibold text-cyan-500/60 bg-cyan-500/10 px-2 py-0.5 rounded-full">
-                {dbrCampaignFrame ?? 'Re-Engagement'} · {dbrCampaignsPerYear ?? 2}x/yr
+                {dbrCampaignFrame ?? 'One-time re-engagement scenario'}
               </span>
             </div>
             <p className="text-sm text-slate-300 leading-relaxed mb-2">
@@ -611,9 +611,13 @@ export default function Results() {
     const storedAssessmentData = sessionStorage.getItem('assessmentData');
 
     if (storedAssessmentData) {
-      try { setAssessmentData(JSON.parse(storedAssessmentData)); } catch {}
+      try {
+        const savedAnswers = JSON.parse(storedAssessmentData);
+        setAssessmentData(savedAnswers);
+        applyResult(calculateResults(savedAnswers));
+      } catch {}
     }
-    if (storedResult) {
+    if (storedResult && !storedAssessmentData) {
       try { applyResult(JSON.parse(storedResult) as AssessmentResult); } catch {}
     }
     if (storedLeadId) setLeadId(storedLeadId);
@@ -745,9 +749,6 @@ export default function Results() {
                   </p>
                   <p className="text-sm text-slate-500 mb-4">
                     <AnimatedMoney value={result.annualizedGap} className="font-mono font-semibold text-slate-400" /> annualized
-                    {fn && (
-                      <span className="text-slate-600"> · +<AnimatedMoney value={fn.dbrAnnualPotential} className="font-mono" /> DBR campaign revenue/yr</span>
-                    )}
                   </p>
 
                   {/* 3-pillar gap breakdown */}
@@ -1047,22 +1048,22 @@ export default function Results() {
             </div>
 
             {/* DBR Campaign Layer — recurring, separate from monthly gap */}
-            {fn && fn.dbrCampaignValue > 0 && (
+            {fn && fn.foundMoneyPotential > 0 && (
               <div className="rounded-xl border border-cyan-500/15 bg-cyan-950/10 p-4">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div>
                     <div className="flex items-center gap-2 mb-0.5">
-                      <p className="text-xs font-bold text-cyan-400 uppercase tracking-wider">+ DBR Campaign Layer</p>
-                      <span className="text-[10px] font-semibold text-cyan-500/60 bg-cyan-500/10 px-2 py-0.5 rounded-full">{fn.dbrCampaignFrame} · {fn.dbrCampaignsPerYear}x/yr</span>
+                      <p className="text-xs font-bold text-cyan-400 uppercase tracking-wider">One-time re-engagement scenario</p>
+                      <span className="text-[10px] font-semibold text-cyan-500/60 bg-cyan-500/10 px-2 py-0.5 rounded-full">One-time scenario</span>
                     </div>
                     <p className="text-[11px] text-slate-500">Modeled scenario only. Review contact eligibility, permission, and observed results before estimating campaign revenue.</p>
                   </div>
                   <div className="text-right">
                     <p className="font-mono font-bold text-cyan-300">
-                      ~<AnimatedMoney value={fn.dbrMonthlyEquivalent} /><span className="text-slate-500 text-xs font-normal">/mo equiv</span>
+                      ~<AnimatedMoney value={fn.foundMoneyPotential} /><span className="text-slate-500 text-xs font-normal"> one time</span>
                     </p>
                     <p className="text-[10px] text-slate-600 font-mono">
-                      <AnimatedMoney value={fn.dbrCampaignValue} />/campaign · <AnimatedMoney value={fn.dbrAnnualPotential} />/yr
+                      Not included in the monthly estimate
                     </p>
                   </div>
                 </div>
@@ -1175,9 +1176,8 @@ export default function Results() {
             calcLabel="Reviews Gap = Monthly leads × Reputation drag rate × Close rate × Avg job value"
             benchmarkNote="Scenario estimate based on your answers and assessment assumptions; not a measured customer outcome."
             foundMoneyPotential={fn?.foundMoneyPotential}
-            dbrCampaignFrame={fn?.dbrCampaignFrame}
-            dbrDescription={fn?.dbrDescription}
-            dbrCampaignsPerYear={fn?.dbrCampaignsPerYear}
+            dbrCampaignFrame="One-time re-engagement scenario"
+            dbrDescription="Illustrative single-campaign estimate using the shared model. Permission, eligibility and actual response remain unverified."
           />
         </motion.div>
 

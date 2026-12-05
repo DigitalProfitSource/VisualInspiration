@@ -188,6 +188,8 @@ export async function registerRoutes(
     }
 
     // Step 3: calculate results (pure function, never throws unless data is corrupted)
+    // New submissions use corrected numeric input handling. Historical rows are untouched.
+    data.assessmentData.scoring_model_version = "shared-v2";
     const result = calculateResults(data.assessmentData);
     const overallScore = result.overallScore;
     const revenueLeakLow = Math.round(result.totalMonthlyGap * 0.8);

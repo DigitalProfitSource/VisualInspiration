@@ -268,7 +268,7 @@ export default function Assessment() {
 
     if (currentStepIndex === ASSESSMENT_STEPS.length - 1) {
       setIsSubmitting(true);
-      const data = getValues();
+      const data = {...getValues(), scoring_model_version: "shared-v2" as const};
 
       try {
         const result = calculateResults(data);

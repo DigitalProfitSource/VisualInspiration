@@ -1,0 +1,1533 @@
+{
+  "sourceCommit": "eda262f9a40a532decbe13e6a35021f01e289704",
+  "cases": [
+    {
+      "name": "original",
+      "data": {
+        "business_name": "TEST ONLY — Example Service Company",
+        "website_url": "example.com",
+        "revenue_pain": [
+          {
+            "value": "Missed calls",
+            "severity": 3
+          }
+        ],
+        "industry": "Home Services",
+        "niche_specificity": "Example service",
+        "team_size": "6–10",
+        "avg_job_value": "2500",
+        "monthly_sales_volume": "12",
+        "ad_spend": "1000",
+        "monthly_lead_volume": "45",
+        "first_contact_speed": "5-30 minutes (good—top 25%)",
+        "lead_unavailability": "Sometimes (evenings/weekends we miss some)",
+        "phone_unavailable_handling": "Answering service",
+        "digital_unavailable_handling": "Self-service booking",
+        "no_show_recovery": "Yes, manually (someone has to remember to do it)",
+        "quote_followup": "Manual follow-up (we call/text when we remember)",
+        "dormant_leads": "250",
+        "no_show_rate": "11-20% (average—some no-shows)",
+        "contact_channels": [
+          "Text/SMS"
+        ],
+        "ai_search_frequency": "Sometimes — we've seen it happen",
+        "ai_readiness": "We've done basic SEO but nothing AI-specific",
+        "has_automations": "We have some basic automations but not a full system",
+        "has_ai_intent": "We've experimented with AI tools but nothing formal",
+        "review_request": "Yes, manually (we ask when we remember)",
+        "close_rate": "40",
+        "intake_centralization": "In multiple tools (email, spreadsheets, notes)",
+        "pipeline_tracking": "Partially (some data is tracked, some isn't)",
+        "manual_hours": "3-5 hours/week (manageable)",
+        "contact_first_name": "Test",
+        "contact_last_name": "Reviewer",
+        "contact_email": "reviewer@example.com",
+        "contact_phone": "",
+        "disclaimer_accepted": true
+      },
+      "expected": {
+        "businessName": "TEST ONLY — Example Service Company",
+        "industry": "Home Services",
+        "niche": "Example service",
+        "teamSize": "6–10",
+        "monthlyLeads": 50,
+        "avgJobValue": 2500,
+        "closeRate": 0.3,
+        "captureScore": {
+          "score": 50,
+          "findings": [
+            "Response time: 5-30 minutes",
+            "Phone backup: Answering service",
+            "Digital backup: Self-service booking",
+            "Lead intake is fragmented across multiple systems",
+            "Only 1 contact channel(s) — limited ways for leads to reach you"
+          ],
+          "blindspots": []
+        },
+        "convertScore": {
+          "score": 46,
+          "findings": [
+            "Quote follow-up: Manual follow-up",
+            "No-show recovery: Yes, manually",
+            "Pipeline tracking is incomplete or informal",
+            "Automation: We have some basic automations but not a full system"
+          ],
+          "blindspots": [
+            "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold"
+          ]
+        },
+        "compoundScore": {
+          "score": 70,
+          "findings": [
+            "Dormant lead database: 250",
+            "Review generation: Yes, manually"
+          ],
+          "blindspots": []
+        },
+        "overallScore": 54,
+        "blindspots": [
+          "You told us \"Missed calls\" is your biggest friction point — our analysis confirms this is a measurable gap, not just a feeling.",
+          "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold",
+          "AI Voice & Booking Agents can answer every call, book the appointment, and send a confirmation — 24/7, without you picking up. This is your single biggest untapped Capture lever.",
+          "Most of your unconverted leads are sitting in silence right now. An Omnichannel AI Agent picks up every conversation and keeps moving them toward a yes, automatically.",
+          "Your past customer database and review profile are two revenue streams sitting completely idle. An AI Campaign Agent works both simultaneously, every month, without your involvement."
+        ],
+        "actionPlan": {
+          "quickWins": [
+            "Deploy an AI Voice Agent that answers every call, qualifies the lead, and books the appointment — your front door never closes again.",
+            "Activate an Omnichannel AI Agent across SMS, web chat, and social DMs — one agent, every channel, zero manual follow-up required.",
+            "Launch an AI Campaign Agent against your dormant database — even a 10% response rate on 100 cold contacts generates immediate revenue.",
+            "Create a 3-touch quote follow-up sequence: Day 1 (thanks), Day 3 (check-in), Day 7 (final nudge)",
+            "Write a no-show recovery script and set calendar reminders to send it within 15 minutes of a missed appointment",
+            "Set up pipeline stages in your CRM (or a simple spreadsheet) to track where every deal stands"
+          ],
+          "supportingActions": [
+            "Build a quote template with a clear expiration date and next-step CTA",
+            "Implement appointment reminders (text + email) 24 hours and 1 hour before each booking",
+            "Review your close rate monthly and identify the stage where most deals stall"
+          ]
+        },
+        "totalMonthlyGap": 7850,
+        "annualizedGap": 94200,
+        "gapBreakdown": {
+          "captureGap": 1000,
+          "convertGap": 4200,
+          "compoundGap": 2650,
+          "total": 7850,
+          "captureCalc": "50 leads × 15% unreached × 18% lost to speed × 30% would-close × $2,500 avg job",
+          "convertCalc": "($1,406 no-show recovery) + ($2,813 quote follow-up recovery)",
+          "compoundCalc": "50 leads × 7% reputation drag × 30% close rate × $2,500 avg job",
+          "captureGapLow": 750,
+          "captureGapHigh": 1250,
+          "convertGapLow": 3150,
+          "convertGapHigh": 5250,
+          "compoundGapLow": 1988,
+          "compoundGapHigh": 3313,
+          "totalLow": 5888,
+          "totalHigh": 9813,
+          "confidenceBand": 0.25
+        },
+        "recommendedTier": "Operating System",
+        "tierReason": "At 50 leads/month, your volume demands full operational transformation. Operating System deploys the complete Sequential Revenue™ loop: Capture (24/7 AI Front Door for speed-to-lead + missed calls), Convert (Invisible Sales Rep for quotes, no-shows, and pipeline), and Compound (review automation + the Found-Money DBR Campaign that turns your dormant database into immediate revenue). With a Convert score of 46/100, you need all three pillars working as one loop.",
+        "adSpend": 1000,
+        "monthlySalesVolume": 12,
+        "aiSearchFrequency": "Sometimes — we've seen it happen",
+        "aiReadiness": "We've done basic SEO but nothing AI-specific",
+        "financialNarrative": {
+          "currentMonthlyRevenue": 30000,
+          "totalMonthlyGap": 7850,
+          "totalMonthlyGapLow": 5888,
+          "totalMonthlyGapHigh": 9813,
+          "captureGap": 1000,
+          "conversionGap": 4200,
+          "compoundingGap": 2650,
+          "conservativeMonthlyRecovery": 3925,
+          "fullMonthlyRecovery": 7850,
+          "conservativeAnnualGain": 47100,
+          "conservativeAnnualGainLow": 35325,
+          "conservativeAnnualGainHigh": 58875,
+          "fullAnnualGain": 94200,
+          "currentAnnualRevenue": 360000,
+          "potentialAnnualRevenue": 407100,
+          "dailyCostOfInaction": 262,
+          "sixMonthInactionCost": 47100,
+          "twelveMonthInactionCost": 94200,
+          "threeYearInactionCost": 282600,
+          "cumulativeGainByMonth": [
+            3925,
+            7850,
+            11775,
+            15700,
+            19625,
+            23550,
+            27475,
+            31400,
+            35325,
+            39250,
+            43175,
+            47100
+          ],
+          "yearOneGain": 47100,
+          "yearThreeGain": 235500,
+          "yearFiveGain": 423900,
+          "foundMoneyPotential": 20000,
+          "foundMoneyPotentialLow": 12000,
+          "foundMoneyPotentialHigh": 28000,
+          "confidenceBand": 0.25
+        },
+        "industryBenchmark": {
+          "industryLabel": "service businesses",
+          "captureStats": "Lead follow-up rate improved from 31% to 89% after closing speed gaps",
+          "conversionStats": "Automated follow-up sequences recovered 20-35% of previously lost bookings",
+          "compoundStats": "Automated review requests drove consistent 5-star growth month over month"
+        },
+        "userPainPoints": {
+          "topPain": {
+            "value": "Missed calls",
+            "severity": 3,
+            "pillar": "drag"
+          },
+          "allPains": [
+            {
+              "value": "Missed calls",
+              "severity": 3,
+              "pillar": "drag"
+            }
+          ],
+          "pillarConcernScores": {
+            "capture": 0,
+            "convert": 0,
+            "compound": 0,
+            "drag": 3
+          },
+          "primaryPillar": "drag",
+          "summary": "You told us \"Missed calls\" is your most painful friction point. That maps to your Operational execution pillar."
+        },
+        "inputCoherence": {
+          "consistent": true,
+          "warning": null,
+          "impliedCloseRate": 0.24,
+          "impliedMonthlyLeads": 40
+        },
+        "referralLeadSplit": 50,
+        "referralLeadsPerMonth": 25,
+        "paidLeadsPerMonth": 25,
+        "paidCloseRate": null,
+        "paidCloseGap": null
+      }
+    },
+    {
+      "name": "numeric-zero",
+      "data": {
+        "business_name": "TEST ONLY — Example Service Company",
+        "website_url": "example.com",
+        "revenue_pain": [
+          {
+            "value": "Missed calls",
+            "severity": 3
+          }
+        ],
+        "industry": "Home Services",
+        "niche_specificity": "Example service",
+        "team_size": "6–10",
+        "avg_job_value": "2500",
+        "monthly_sales_volume": "0",
+        "ad_spend": "1000",
+        "monthly_lead_volume": "0",
+        "first_contact_speed": "5-30 minutes (good—top 25%)",
+        "lead_unavailability": "Sometimes (evenings/weekends we miss some)",
+        "phone_unavailable_handling": "Answering service",
+        "digital_unavailable_handling": "Self-service booking",
+        "no_show_recovery": "Yes, manually (someone has to remember to do it)",
+        "quote_followup": "Manual follow-up (we call/text when we remember)",
+        "dormant_leads": "0",
+        "no_show_rate": "11-20% (average—some no-shows)",
+        "contact_channels": [
+          "Text/SMS"
+        ],
+        "ai_search_frequency": "Sometimes — we've seen it happen",
+        "ai_readiness": "We've done basic SEO but nothing AI-specific",
+        "has_automations": "We have some basic automations but not a full system",
+        "has_ai_intent": "We've experimented with AI tools but nothing formal",
+        "review_request": "Yes, manually (we ask when we remember)",
+        "close_rate": "0",
+        "intake_centralization": "In multiple tools (email, spreadsheets, notes)",
+        "pipeline_tracking": "Partially (some data is tracked, some isn't)",
+        "manual_hours": "3-5 hours/week (manageable)",
+        "contact_first_name": "Test",
+        "contact_last_name": "Reviewer",
+        "contact_email": "reviewer@example.com",
+        "contact_phone": "",
+        "disclaimer_accepted": true
+      },
+      "expected": {
+        "businessName": "TEST ONLY — Example Service Company",
+        "industry": "Home Services",
+        "niche": "Example service",
+        "teamSize": "6–10",
+        "monthlyLeads": 50,
+        "avgJobValue": 2500,
+        "closeRate": 0.3,
+        "captureScore": {
+          "score": 50,
+          "findings": [
+            "Response time: 5-30 minutes",
+            "Phone backup: Answering service",
+            "Digital backup: Self-service booking",
+            "Lead intake is fragmented across multiple systems",
+            "Only 1 contact channel(s) — limited ways for leads to reach you"
+          ],
+          "blindspots": []
+        },
+        "convertScore": {
+          "score": 46,
+          "findings": [
+            "Quote follow-up: Manual follow-up",
+            "No-show recovery: Yes, manually",
+            "Pipeline tracking is incomplete or informal",
+            "Automation: We have some basic automations but not a full system"
+          ],
+          "blindspots": [
+            "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold"
+          ]
+        },
+        "compoundScore": {
+          "score": 70,
+          "findings": [
+            "Dormant lead database: 0",
+            "Review generation: Yes, manually"
+          ],
+          "blindspots": []
+        },
+        "overallScore": 54,
+        "blindspots": [
+          "You told us \"Missed calls\" is your biggest friction point — our analysis confirms this is a measurable gap, not just a feeling.",
+          "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold",
+          "AI Voice & Booking Agents can answer every call, book the appointment, and send a confirmation — 24/7, without you picking up. This is your single biggest untapped Capture lever.",
+          "Most of your unconverted leads are sitting in silence right now. An Omnichannel AI Agent picks up every conversation and keeps moving them toward a yes, automatically.",
+          "Your past customer database and review profile are two revenue streams sitting completely idle. An AI Campaign Agent works both simultaneously, every month, without your involvement."
+        ],
+        "actionPlan": {
+          "quickWins": [
+            "Deploy an AI Voice Agent that answers every call, qualifies the lead, and books the appointment — your front door never closes again.",
+            "Activate an Omnichannel AI Agent across SMS, web chat, and social DMs — one agent, every channel, zero manual follow-up required.",
+            "Launch an AI Campaign Agent against your dormant database — even a 10% response rate on 100 cold contacts generates immediate revenue.",
+            "Create a 3-touch quote follow-up sequence: Day 1 (thanks), Day 3 (check-in), Day 7 (final nudge)",
+            "Write a no-show recovery script and set calendar reminders to send it within 15 minutes of a missed appointment",
+            "Set up pipeline stages in your CRM (or a simple spreadsheet) to track where every deal stands"
+          ],
+          "supportingActions": [
+            "Build a quote template with a clear expiration date and next-step CTA",
+            "Implement appointment reminders (text + email) 24 hours and 1 hour before each booking",
+            "Review your close rate monthly and identify the stage where most deals stall"
+          ]
+        },
+        "totalMonthlyGap": 7850,
+        "annualizedGap": 94200,
+        "gapBreakdown": {
+          "captureGap": 1000,
+          "convertGap": 4200,
+          "compoundGap": 2650,
+          "total": 7850,
+          "captureCalc": "50 leads × 15% unreached × 18% lost to speed × 30% would-close × $2,500 avg job",
+          "convertCalc": "($1,406 no-show recovery) + ($2,813 quote follow-up recovery)",
+          "compoundCalc": "50 leads × 7% reputation drag × 30% close rate × $2,500 avg job",
+          "captureGapLow": 750,
+          "captureGapHigh": 1250,
+          "convertGapLow": 3150,
+          "convertGapHigh": 5250,
+          "compoundGapLow": 1988,
+          "compoundGapHigh": 3313,
+          "totalLow": 5888,
+          "totalHigh": 9813,
+          "confidenceBand": 0.25
+        },
+        "recommendedTier": "Operating System",
+        "tierReason": "At 50 leads/month, your volume demands full operational transformation. Operating System deploys the complete Sequential Revenue™ loop: Capture (24/7 AI Front Door for speed-to-lead + missed calls), Convert (Invisible Sales Rep for quotes, no-shows, and pipeline), and Compound (review automation + the Found-Money DBR Campaign that turns your dormant database into immediate revenue). With a Convert score of 46/100, you need all three pillars working as one loop.",
+        "adSpend": 1000,
+        "monthlySalesVolume": 0,
+        "aiSearchFrequency": "Sometimes — we've seen it happen",
+        "aiReadiness": "We've done basic SEO but nothing AI-specific",
+        "financialNarrative": {
+          "currentMonthlyRevenue": 37500,
+          "totalMonthlyGap": 7850,
+          "totalMonthlyGapLow": 5888,
+          "totalMonthlyGapHigh": 9813,
+          "captureGap": 1000,
+          "conversionGap": 4200,
+          "compoundingGap": 2650,
+          "conservativeMonthlyRecovery": 3925,
+          "fullMonthlyRecovery": 7850,
+          "conservativeAnnualGain": 47100,
+          "conservativeAnnualGainLow": 35325,
+          "conservativeAnnualGainHigh": 58875,
+          "fullAnnualGain": 94200,
+          "currentAnnualRevenue": 450000,
+          "potentialAnnualRevenue": 497100,
+          "dailyCostOfInaction": 262,
+          "sixMonthInactionCost": 47100,
+          "twelveMonthInactionCost": 94200,
+          "threeYearInactionCost": 282600,
+          "cumulativeGainByMonth": [
+            3925,
+            7850,
+            11775,
+            15700,
+            19625,
+            23550,
+            27475,
+            31400,
+            35325,
+            39250,
+            43175,
+            47100
+          ],
+          "yearOneGain": 47100,
+          "yearThreeGain": 235500,
+          "yearFiveGain": 423900,
+          "foundMoneyPotential": 20000,
+          "foundMoneyPotentialLow": 12000,
+          "foundMoneyPotentialHigh": 28000,
+          "confidenceBand": 0.25
+        },
+        "industryBenchmark": {
+          "industryLabel": "service businesses",
+          "captureStats": "Lead follow-up rate improved from 31% to 89% after closing speed gaps",
+          "conversionStats": "Automated follow-up sequences recovered 20-35% of previously lost bookings",
+          "compoundStats": "Automated review requests drove consistent 5-star growth month over month"
+        },
+        "userPainPoints": {
+          "topPain": {
+            "value": "Missed calls",
+            "severity": 3,
+            "pillar": "drag"
+          },
+          "allPains": [
+            {
+              "value": "Missed calls",
+              "severity": 3,
+              "pillar": "drag"
+            }
+          ],
+          "pillarConcernScores": {
+            "capture": 0,
+            "convert": 0,
+            "compound": 0,
+            "drag": 3
+          },
+          "primaryPillar": "drag",
+          "summary": "You told us \"Missed calls\" is your most painful friction point. That maps to your Operational execution pillar."
+        },
+        "inputCoherence": {
+          "consistent": true,
+          "warning": null,
+          "impliedCloseRate": null,
+          "impliedMonthlyLeads": null
+        },
+        "referralLeadSplit": 50,
+        "referralLeadsPerMonth": 25,
+        "paidLeadsPerMonth": 25,
+        "paidCloseRate": null,
+        "paidCloseGap": null
+      }
+    },
+    {
+      "name": "numeric-high",
+      "data": {
+        "business_name": "TEST ONLY — Example Service Company",
+        "website_url": "example.com",
+        "revenue_pain": [
+          {
+            "value": "Missed calls",
+            "severity": 3
+          }
+        ],
+        "industry": "Home Services",
+        "niche_specificity": "Example service",
+        "team_size": "6–10",
+        "avg_job_value": "2500",
+        "monthly_sales_volume": "0",
+        "ad_spend": "1000",
+        "monthly_lead_volume": "400",
+        "first_contact_speed": "5-30 minutes (good—top 25%)",
+        "lead_unavailability": "Sometimes (evenings/weekends we miss some)",
+        "phone_unavailable_handling": "Answering service",
+        "digital_unavailable_handling": "Self-service booking",
+        "no_show_recovery": "Yes, manually (someone has to remember to do it)",
+        "quote_followup": "Manual follow-up (we call/text when we remember)",
+        "dormant_leads": "1200",
+        "no_show_rate": "11-20% (average—some no-shows)",
+        "contact_channels": [
+          "Text/SMS"
+        ],
+        "ai_search_frequency": "Sometimes — we've seen it happen",
+        "ai_readiness": "We've done basic SEO but nothing AI-specific",
+        "has_automations": "We have some basic automations but not a full system",
+        "has_ai_intent": "We've experimented with AI tools but nothing formal",
+        "review_request": "Yes, manually (we ask when we remember)",
+        "close_rate": "90",
+        "intake_centralization": "In multiple tools (email, spreadsheets, notes)",
+        "pipeline_tracking": "Partially (some data is tracked, some isn't)",
+        "manual_hours": "3-5 hours/week (manageable)",
+        "contact_first_name": "Test",
+        "contact_last_name": "Reviewer",
+        "contact_email": "reviewer@example.com",
+        "contact_phone": "",
+        "disclaimer_accepted": true
+      },
+      "expected": {
+        "businessName": "TEST ONLY — Example Service Company",
+        "industry": "Home Services",
+        "niche": "Example service",
+        "teamSize": "6–10",
+        "monthlyLeads": 50,
+        "avgJobValue": 2500,
+        "closeRate": 0.3,
+        "captureScore": {
+          "score": 50,
+          "findings": [
+            "Response time: 5-30 minutes",
+            "Phone backup: Answering service",
+            "Digital backup: Self-service booking",
+            "Lead intake is fragmented across multiple systems",
+            "Only 1 contact channel(s) — limited ways for leads to reach you"
+          ],
+          "blindspots": []
+        },
+        "convertScore": {
+          "score": 46,
+          "findings": [
+            "Quote follow-up: Manual follow-up",
+            "No-show recovery: Yes, manually",
+            "Pipeline tracking is incomplete or informal",
+            "Automation: We have some basic automations but not a full system"
+          ],
+          "blindspots": [
+            "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold"
+          ]
+        },
+        "compoundScore": {
+          "score": 70,
+          "findings": [
+            "Dormant lead database: 1200",
+            "Review generation: Yes, manually"
+          ],
+          "blindspots": []
+        },
+        "overallScore": 54,
+        "blindspots": [
+          "You told us \"Missed calls\" is your biggest friction point — our analysis confirms this is a measurable gap, not just a feeling.",
+          "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold",
+          "AI Voice & Booking Agents can answer every call, book the appointment, and send a confirmation — 24/7, without you picking up. This is your single biggest untapped Capture lever.",
+          "Most of your unconverted leads are sitting in silence right now. An Omnichannel AI Agent picks up every conversation and keeps moving them toward a yes, automatically.",
+          "Your past customer database and review profile are two revenue streams sitting completely idle. An AI Campaign Agent works both simultaneously, every month, without your involvement."
+        ],
+        "actionPlan": {
+          "quickWins": [
+            "Deploy an AI Voice Agent that answers every call, qualifies the lead, and books the appointment — your front door never closes again.",
+            "Activate an Omnichannel AI Agent across SMS, web chat, and social DMs — one agent, every channel, zero manual follow-up required.",
+            "Launch an AI Campaign Agent against your dormant database — even a 10% response rate on 100 cold contacts generates immediate revenue.",
+            "Create a 3-touch quote follow-up sequence: Day 1 (thanks), Day 3 (check-in), Day 7 (final nudge)",
+            "Write a no-show recovery script and set calendar reminders to send it within 15 minutes of a missed appointment",
+            "Set up pipeline stages in your CRM (or a simple spreadsheet) to track where every deal stands"
+          ],
+          "supportingActions": [
+            "Build a quote template with a clear expiration date and next-step CTA",
+            "Implement appointment reminders (text + email) 24 hours and 1 hour before each booking",
+            "Review your close rate monthly and identify the stage where most deals stall"
+          ]
+        },
+        "totalMonthlyGap": 7850,
+        "annualizedGap": 94200,
+        "gapBreakdown": {
+          "captureGap": 1000,
+          "convertGap": 4200,
+          "compoundGap": 2650,
+          "total": 7850,
+          "captureCalc": "50 leads × 15% unreached × 18% lost to speed × 30% would-close × $2,500 avg job",
+          "convertCalc": "($1,406 no-show recovery) + ($2,813 quote follow-up recovery)",
+          "compoundCalc": "50 leads × 7% reputation drag × 30% close rate × $2,500 avg job",
+          "captureGapLow": 750,
+          "captureGapHigh": 1250,
+          "convertGapLow": 3150,
+          "convertGapHigh": 5250,
+          "compoundGapLow": 1988,
+          "compoundGapHigh": 3313,
+          "totalLow": 5888,
+          "totalHigh": 9813,
+          "confidenceBand": 0.25
+        },
+        "recommendedTier": "Operating System",
+        "tierReason": "At 50 leads/month, your volume demands full operational transformation. Operating System deploys the complete Sequential Revenue™ loop: Capture (24/7 AI Front Door for speed-to-lead + missed calls), Convert (Invisible Sales Rep for quotes, no-shows, and pipeline), and Compound (review automation + the Found-Money DBR Campaign that turns your dormant database into immediate revenue). With a Convert score of 46/100, you need all three pillars working as one loop.",
+        "adSpend": 1000,
+        "monthlySalesVolume": 0,
+        "aiSearchFrequency": "Sometimes — we've seen it happen",
+        "aiReadiness": "We've done basic SEO but nothing AI-specific",
+        "financialNarrative": {
+          "currentMonthlyRevenue": 37500,
+          "totalMonthlyGap": 7850,
+          "totalMonthlyGapLow": 5888,
+          "totalMonthlyGapHigh": 9813,
+          "captureGap": 1000,
+          "conversionGap": 4200,
+          "compoundingGap": 2650,
+          "conservativeMonthlyRecovery": 3925,
+          "fullMonthlyRecovery": 7850,
+          "conservativeAnnualGain": 47100,
+          "conservativeAnnualGainLow": 35325,
+          "conservativeAnnualGainHigh": 58875,
+          "fullAnnualGain": 94200,
+          "currentAnnualRevenue": 450000,
+          "potentialAnnualRevenue": 497100,
+          "dailyCostOfInaction": 262,
+          "sixMonthInactionCost": 47100,
+          "twelveMonthInactionCost": 94200,
+          "threeYearInactionCost": 282600,
+          "cumulativeGainByMonth": [
+            3925,
+            7850,
+            11775,
+            15700,
+            19625,
+            23550,
+            27475,
+            31400,
+            35325,
+            39250,
+            43175,
+            47100
+          ],
+          "yearOneGain": 47100,
+          "yearThreeGain": 235500,
+          "yearFiveGain": 423900,
+          "foundMoneyPotential": 20000,
+          "foundMoneyPotentialLow": 12000,
+          "foundMoneyPotentialHigh": 28000,
+          "confidenceBand": 0.25
+        },
+        "industryBenchmark": {
+          "industryLabel": "service businesses",
+          "captureStats": "Lead follow-up rate improved from 31% to 89% after closing speed gaps",
+          "conversionStats": "Automated follow-up sequences recovered 20-35% of previously lost bookings",
+          "compoundStats": "Automated review requests drove consistent 5-star growth month over month"
+        },
+        "userPainPoints": {
+          "topPain": {
+            "value": "Missed calls",
+            "severity": 3,
+            "pillar": "drag"
+          },
+          "allPains": [
+            {
+              "value": "Missed calls",
+              "severity": 3,
+              "pillar": "drag"
+            }
+          ],
+          "pillarConcernScores": {
+            "capture": 0,
+            "convert": 0,
+            "compound": 0,
+            "drag": 3
+          },
+          "primaryPillar": "drag",
+          "summary": "You told us \"Missed calls\" is your most painful friction point. That maps to your Operational execution pillar."
+        },
+        "inputCoherence": {
+          "consistent": true,
+          "warning": null,
+          "impliedCloseRate": null,
+          "impliedMonthlyLeads": null
+        },
+        "referralLeadSplit": 50,
+        "referralLeadsPerMonth": 25,
+        "paidLeadsPerMonth": 25,
+        "paidCloseRate": null,
+        "paidCloseGap": null
+      }
+    },
+    {
+      "name": "legacy-low",
+      "data": {
+        "business_name": "TEST ONLY — Example Service Company",
+        "website_url": "example.com",
+        "revenue_pain": [
+          {
+            "value": "Missed calls",
+            "severity": 3
+          }
+        ],
+        "industry": "Home Services",
+        "niche_specificity": "Example service",
+        "team_size": "6–10",
+        "avg_job_value": "2500",
+        "monthly_sales_volume": "0",
+        "ad_spend": "1000",
+        "monthly_lead_volume": "1-10 leads/month",
+        "first_contact_speed": "5-30 minutes (good—top 25%)",
+        "lead_unavailability": "Sometimes (evenings/weekends we miss some)",
+        "phone_unavailable_handling": "Answering service",
+        "digital_unavailable_handling": "Self-service booking",
+        "no_show_recovery": "Yes, manually (someone has to remember to do it)",
+        "quote_followup": "Manual follow-up (we call/text when we remember)",
+        "dormant_leads": "Under 100",
+        "no_show_rate": "11-20% (average—some no-shows)",
+        "contact_channels": [
+          "Text/SMS"
+        ],
+        "ai_search_frequency": "Sometimes — we've seen it happen",
+        "ai_readiness": "We've done basic SEO but nothing AI-specific",
+        "has_automations": "We have some basic automations but not a full system",
+        "has_ai_intent": "We've experimented with AI tools but nothing formal",
+        "review_request": "Yes, manually (we ask when we remember)",
+        "close_rate": "1-2 out of 10 (10-20%)",
+        "intake_centralization": "In multiple tools (email, spreadsheets, notes)",
+        "pipeline_tracking": "Partially (some data is tracked, some isn't)",
+        "manual_hours": "3-5 hours/week (manageable)",
+        "contact_first_name": "Test",
+        "contact_last_name": "Reviewer",
+        "contact_email": "reviewer@example.com",
+        "contact_phone": "",
+        "disclaimer_accepted": true
+      },
+      "expected": {
+        "businessName": "TEST ONLY — Example Service Company",
+        "industry": "Home Services",
+        "niche": "Example service",
+        "teamSize": "6–10",
+        "monthlyLeads": 5,
+        "avgJobValue": 2500,
+        "closeRate": 0.15,
+        "captureScore": {
+          "score": 50,
+          "findings": [
+            "Response time: 5-30 minutes",
+            "Phone backup: Answering service",
+            "Digital backup: Self-service booking",
+            "Lead intake is fragmented across multiple systems",
+            "Only 1 contact channel(s) — limited ways for leads to reach you"
+          ],
+          "blindspots": []
+        },
+        "convertScore": {
+          "score": 39,
+          "findings": [
+            "Quote follow-up: Manual follow-up",
+            "No-show recovery: Yes, manually",
+            "Pipeline tracking is incomplete or informal",
+            "Automation: We have some basic automations but not a full system"
+          ],
+          "blindspots": [
+            "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold"
+          ]
+        },
+        "compoundScore": {
+          "score": 77,
+          "findings": [
+            "Dormant lead database: Under 100",
+            "Review generation: Yes, manually"
+          ],
+          "blindspots": []
+        },
+        "overallScore": 53,
+        "blindspots": [
+          "You told us \"Missed calls\" is your biggest friction point — our analysis confirms this is a measurable gap, not just a feeling.",
+          "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold",
+          "AI Voice & Booking Agents can answer every call, book the appointment, and send a confirmation — 24/7, without you picking up. This is your single biggest untapped Capture lever.",
+          "Most of your unconverted leads are sitting in silence right now. An Omnichannel AI Agent picks up every conversation and keeps moving them toward a yes, automatically.",
+          "Your past customer database and review profile are two revenue streams sitting completely idle. An AI Campaign Agent works both simultaneously, every month, without your involvement."
+        ],
+        "actionPlan": {
+          "quickWins": [
+            "Deploy an AI Voice Agent that answers every call, qualifies the lead, and books the appointment — your front door never closes again.",
+            "Activate an Omnichannel AI Agent across SMS, web chat, and social DMs — one agent, every channel, zero manual follow-up required.",
+            "Launch an AI Campaign Agent against your dormant database — even a 10% response rate on 100 cold contacts generates immediate revenue.",
+            "Create a 3-touch quote follow-up sequence: Day 1 (thanks), Day 3 (check-in), Day 7 (final nudge)",
+            "Write a no-show recovery script and set calendar reminders to send it within 15 minutes of a missed appointment",
+            "Set up pipeline stages in your CRM (or a simple spreadsheet) to track where every deal stands"
+          ],
+          "supportingActions": [
+            "Build a quote template with a clear expiration date and next-step CTA",
+            "Implement appointment reminders (text + email) 24 hours and 1 hour before each booking",
+            "Review your close rate monthly and identify the stage where most deals stall"
+          ]
+        },
+        "totalMonthlyGap": 400,
+        "annualizedGap": 4800,
+        "gapBreakdown": {
+          "captureGap": 50,
+          "convertGap": 200,
+          "compoundGap": 150,
+          "total": 400,
+          "captureCalc": "5 leads × 15% unreached × 18% lost to speed × 15% would-close × $2,500 avg job",
+          "convertCalc": "($70 no-show recovery) + ($141 quote follow-up recovery)",
+          "compoundCalc": "5 leads × 7% reputation drag × 15% close rate × $2,500 avg job",
+          "captureGapLow": 38,
+          "captureGapHigh": 63,
+          "convertGapLow": 150,
+          "convertGapHigh": 250,
+          "compoundGapLow": 113,
+          "compoundGapHigh": 188,
+          "totalLow": 300,
+          "totalHigh": 500,
+          "confidenceBand": 0.25
+        },
+        "recommendedTier": "Operating System",
+        "tierReason": "At 5 leads/month, your volume demands full operational transformation. Operating System deploys the complete Sequential Revenue™ loop: Capture (24/7 AI Front Door for speed-to-lead + missed calls), Convert (Invisible Sales Rep for quotes, no-shows, and pipeline), and Compound (review automation + the Found-Money DBR Campaign that turns your dormant database into immediate revenue). With a Convert score of 39/100, you need all three pillars working as one loop.",
+        "adSpend": 1000,
+        "monthlySalesVolume": 0,
+        "aiSearchFrequency": "Sometimes — we've seen it happen",
+        "aiReadiness": "We've done basic SEO but nothing AI-specific",
+        "financialNarrative": {
+          "currentMonthlyRevenue": 2500,
+          "totalMonthlyGap": 400,
+          "totalMonthlyGapLow": 300,
+          "totalMonthlyGapHigh": 500,
+          "captureGap": 50,
+          "conversionGap": 200,
+          "compoundingGap": 150,
+          "conservativeMonthlyRecovery": 200,
+          "fullMonthlyRecovery": 400,
+          "conservativeAnnualGain": 2400,
+          "conservativeAnnualGainLow": 1800,
+          "conservativeAnnualGainHigh": 3000,
+          "fullAnnualGain": 4800,
+          "currentAnnualRevenue": 30000,
+          "potentialAnnualRevenue": 32400,
+          "dailyCostOfInaction": 13,
+          "sixMonthInactionCost": 2400,
+          "twelveMonthInactionCost": 4800,
+          "threeYearInactionCost": 14400,
+          "cumulativeGainByMonth": [
+            200,
+            400,
+            600,
+            800,
+            1000,
+            1200,
+            1400,
+            1600,
+            1800,
+            2000,
+            2200,
+            2400
+          ],
+          "yearOneGain": 2400,
+          "yearThreeGain": 12000,
+          "yearFiveGain": 21600,
+          "foundMoneyPotential": 10000,
+          "foundMoneyPotentialLow": 6000,
+          "foundMoneyPotentialHigh": 14000,
+          "confidenceBand": 0.25
+        },
+        "industryBenchmark": {
+          "industryLabel": "service businesses",
+          "captureStats": "Lead follow-up rate improved from 31% to 89% after closing speed gaps",
+          "conversionStats": "Automated follow-up sequences recovered 20-35% of previously lost bookings",
+          "compoundStats": "Automated review requests drove consistent 5-star growth month over month"
+        },
+        "userPainPoints": {
+          "topPain": {
+            "value": "Missed calls",
+            "severity": 3,
+            "pillar": "drag"
+          },
+          "allPains": [
+            {
+              "value": "Missed calls",
+              "severity": 3,
+              "pillar": "drag"
+            }
+          ],
+          "pillarConcernScores": {
+            "capture": 0,
+            "convert": 0,
+            "compound": 0,
+            "drag": 3
+          },
+          "primaryPillar": "drag",
+          "summary": "You told us \"Missed calls\" is your most painful friction point. That maps to your Operational execution pillar."
+        },
+        "inputCoherence": {
+          "consistent": true,
+          "warning": null,
+          "impliedCloseRate": null,
+          "impliedMonthlyLeads": null
+        },
+        "referralLeadSplit": 50,
+        "referralLeadsPerMonth": 3,
+        "paidLeadsPerMonth": 2,
+        "paidCloseRate": null,
+        "paidCloseGap": null
+      }
+    },
+    {
+      "name": "legacy-high",
+      "data": {
+        "business_name": "TEST ONLY — Example Service Company",
+        "website_url": "example.com",
+        "revenue_pain": [
+          {
+            "value": "Missed calls",
+            "severity": 3
+          }
+        ],
+        "industry": "Home Services",
+        "niche_specificity": "Example service",
+        "team_size": "6–10",
+        "avg_job_value": "2500",
+        "monthly_sales_volume": "0",
+        "ad_spend": "1000",
+        "monthly_lead_volume": "200+ leads/month",
+        "first_contact_speed": "5-30 minutes (good—top 25%)",
+        "lead_unavailability": "Sometimes (evenings/weekends we miss some)",
+        "phone_unavailable_handling": "Answering service",
+        "digital_unavailable_handling": "Self-service booking",
+        "no_show_recovery": "Yes, manually (someone has to remember to do it)",
+        "quote_followup": "Manual follow-up (we call/text when we remember)",
+        "dormant_leads": "500+",
+        "no_show_rate": "11-20% (average—some no-shows)",
+        "contact_channels": [
+          "Text/SMS"
+        ],
+        "ai_search_frequency": "Sometimes — we've seen it happen",
+        "ai_readiness": "We've done basic SEO but nothing AI-specific",
+        "has_automations": "We have some basic automations but not a full system",
+        "has_ai_intent": "We've experimented with AI tools but nothing formal",
+        "review_request": "Yes, manually (we ask when we remember)",
+        "close_rate": "9-10 out of 10 (90-100%)",
+        "intake_centralization": "In multiple tools (email, spreadsheets, notes)",
+        "pipeline_tracking": "Partially (some data is tracked, some isn't)",
+        "manual_hours": "3-5 hours/week (manageable)",
+        "contact_first_name": "Test",
+        "contact_last_name": "Reviewer",
+        "contact_email": "reviewer@example.com",
+        "contact_phone": "",
+        "disclaimer_accepted": true
+      },
+      "expected": {
+        "businessName": "TEST ONLY — Example Service Company",
+        "industry": "Home Services",
+        "niche": "Example service",
+        "teamSize": "6–10",
+        "monthlyLeads": 250,
+        "avgJobValue": 2500,
+        "closeRate": 0.95,
+        "captureScore": {
+          "score": 50,
+          "findings": [
+            "Response time: 5-30 minutes",
+            "Phone backup: Answering service",
+            "Digital backup: Self-service booking",
+            "Lead intake is fragmented across multiple systems",
+            "Only 1 contact channel(s) — limited ways for leads to reach you"
+          ],
+          "blindspots": []
+        },
+        "convertScore": {
+          "score": 46,
+          "findings": [
+            "Quote follow-up: Manual follow-up",
+            "No-show recovery: Yes, manually",
+            "Pipeline tracking is incomplete or informal",
+            "Automation: We have some basic automations but not a full system"
+          ],
+          "blindspots": [
+            "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold"
+          ]
+        },
+        "compoundScore": {
+          "score": 70,
+          "findings": [
+            "Dormant lead database: 500+",
+            "Review generation: Yes, manually"
+          ],
+          "blindspots": []
+        },
+        "overallScore": 54,
+        "blindspots": [
+          "You told us \"Missed calls\" is your biggest friction point — our analysis confirms this is a measurable gap, not just a feeling.",
+          "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold",
+          "AI Voice & Booking Agents can answer every call, book the appointment, and send a confirmation — 24/7, without you picking up. This is your single biggest untapped Capture lever.",
+          "Most of your unconverted leads are sitting in silence right now. An Omnichannel AI Agent picks up every conversation and keeps moving them toward a yes, automatically.",
+          "Your past customer database and review profile are two revenue streams sitting completely idle. An AI Campaign Agent works both simultaneously, every month, without your involvement."
+        ],
+        "actionPlan": {
+          "quickWins": [
+            "Deploy an AI Voice Agent that answers every call, qualifies the lead, and books the appointment — your front door never closes again.",
+            "Activate an Omnichannel AI Agent across SMS, web chat, and social DMs — one agent, every channel, zero manual follow-up required.",
+            "Launch an AI Campaign Agent against your dormant database — even a 10% response rate on 100 cold contacts generates immediate revenue.",
+            "Create a 3-touch quote follow-up sequence: Day 1 (thanks), Day 3 (check-in), Day 7 (final nudge)",
+            "Write a no-show recovery script and set calendar reminders to send it within 15 minutes of a missed appointment",
+            "Set up pipeline stages in your CRM (or a simple spreadsheet) to track where every deal stands"
+          ],
+          "supportingActions": [
+            "Build a quote template with a clear expiration date and next-step CTA",
+            "Implement appointment reminders (text + email) 24 hours and 1 hour before each booking",
+            "Review your close rate monthly and identify the stage where most deals stall"
+          ]
+        },
+        "totalMonthlyGap": 124400,
+        "annualizedGap": 1492800,
+        "gapBreakdown": {
+          "captureGap": 16050,
+          "convertGap": 66800,
+          "compoundGap": 41550,
+          "total": 124400,
+          "captureCalc": "250 leads × 15% unreached × 18% lost to speed × 95% would-close × $2,500 avg job",
+          "convertCalc": "($22,266 no-show recovery) + ($44,531 quote follow-up recovery)",
+          "compoundCalc": "250 leads × 7% reputation drag × 95% close rate × $2,500 avg job",
+          "captureGapLow": 12038,
+          "captureGapHigh": 20063,
+          "convertGapLow": 50100,
+          "convertGapHigh": 83500,
+          "compoundGapLow": 31163,
+          "compoundGapHigh": 51938,
+          "totalLow": 93300,
+          "totalHigh": 155500,
+          "confidenceBand": 0.25
+        },
+        "recommendedTier": "Operating System",
+        "tierReason": "At 250 leads/month, your volume demands full operational transformation. Operating System deploys the complete Sequential Revenue™ loop: Capture (24/7 AI Front Door for speed-to-lead + missed calls), Convert (Invisible Sales Rep for quotes, no-shows, and pipeline), and Compound (review automation + the Found-Money DBR Campaign that turns your dormant database into immediate revenue). With a Convert score of 46/100, you need all three pillars working as one loop.",
+        "adSpend": 1000,
+        "monthlySalesVolume": 0,
+        "aiSearchFrequency": "Sometimes — we've seen it happen",
+        "aiReadiness": "We've done basic SEO but nothing AI-specific",
+        "financialNarrative": {
+          "currentMonthlyRevenue": 595000,
+          "totalMonthlyGap": 124400,
+          "totalMonthlyGapLow": 93300,
+          "totalMonthlyGapHigh": 155500,
+          "captureGap": 16050,
+          "conversionGap": 66800,
+          "compoundingGap": 41550,
+          "conservativeMonthlyRecovery": 62200,
+          "fullMonthlyRecovery": 124400,
+          "conservativeAnnualGain": 746400,
+          "conservativeAnnualGainLow": 559800,
+          "conservativeAnnualGainHigh": 933000,
+          "fullAnnualGain": 1492800,
+          "currentAnnualRevenue": 7140000,
+          "potentialAnnualRevenue": 7886400,
+          "dailyCostOfInaction": 4147,
+          "sixMonthInactionCost": 746400,
+          "twelveMonthInactionCost": 1492800,
+          "threeYearInactionCost": 4478400,
+          "cumulativeGainByMonth": [
+            62200,
+            124400,
+            186600,
+            248800,
+            311000,
+            373200,
+            435400,
+            497600,
+            559800,
+            622000,
+            684200,
+            746400
+          ],
+          "yearOneGain": 746400,
+          "yearThreeGain": 3732000,
+          "yearFiveGain": 6717600,
+          "foundMoneyPotential": 120000,
+          "foundMoneyPotentialLow": 72000,
+          "foundMoneyPotentialHigh": 168000,
+          "confidenceBand": 0.25
+        },
+        "industryBenchmark": {
+          "industryLabel": "service businesses",
+          "captureStats": "Lead follow-up rate improved from 31% to 89% after closing speed gaps",
+          "conversionStats": "Automated follow-up sequences recovered 20-35% of previously lost bookings",
+          "compoundStats": "Automated review requests drove consistent 5-star growth month over month"
+        },
+        "userPainPoints": {
+          "topPain": {
+            "value": "Missed calls",
+            "severity": 3,
+            "pillar": "drag"
+          },
+          "allPains": [
+            {
+              "value": "Missed calls",
+              "severity": 3,
+              "pillar": "drag"
+            }
+          ],
+          "pillarConcernScores": {
+            "capture": 0,
+            "convert": 0,
+            "compound": 0,
+            "drag": 3
+          },
+          "primaryPillar": "drag",
+          "summary": "You told us \"Missed calls\" is your most painful friction point. That maps to your Operational execution pillar."
+        },
+        "inputCoherence": {
+          "consistent": true,
+          "warning": null,
+          "impliedCloseRate": null,
+          "impliedMonthlyLeads": null
+        },
+        "referralLeadSplit": 50,
+        "referralLeadsPerMonth": 125,
+        "paidLeadsPerMonth": 125,
+        "paidCloseRate": null,
+        "paidCloseGap": null
+      }
+    },
+    {
+      "name": "first-enums",
+      "data": {
+        "business_name": "TEST ONLY — Example Service Company",
+        "website_url": "example.com",
+        "revenue_pain": [
+          {
+            "value": "Missed calls",
+            "severity": 3
+          }
+        ],
+        "industry": "Home Services",
+        "niche_specificity": "Example service",
+        "team_size": "2–5",
+        "avg_job_value": "2500",
+        "monthly_sales_volume": "12",
+        "ad_spend": "1000",
+        "monthly_lead_volume": "45",
+        "first_contact_speed": "Under 5 minutes (excellent—top 10%)",
+        "lead_unavailability": "Rarely (we're almost always available)",
+        "phone_unavailable_handling": "Voicemail only",
+        "digital_unavailable_handling": "Auto-responder",
+        "no_show_recovery": "Yes, automatically (system does it for us)",
+        "quote_followup": "Automated follow-up sequence (emails/texts until they respond)",
+        "dormant_leads": "250",
+        "no_show_rate": "0-10% (excellent—very reliable customers)",
+        "contact_channels": [
+          "Text/SMS"
+        ],
+        "ai_search_frequency": "Yes — we show up regularly",
+        "ai_readiness": "Yes — we've optimized for AI discovery",
+        "has_automations": "Yes — we have workflows set up (CRM sequences, auto-texts, etc.)",
+        "has_ai_intent": "Yes — we use AI to route, qualify, or respond to leads",
+        "review_request": "Yes, automatically (every customer gets a review request)",
+        "close_rate": "40",
+        "intake_centralization": "In a central CRM or booking system automatically",
+        "pipeline_tracking": "Yes, consistently in a CRM or job system",
+        "manual_hours": "0-2 hours/week (minimal—very streamlined)",
+        "contact_first_name": "Test",
+        "contact_last_name": "Reviewer",
+        "contact_email": "reviewer@example.com",
+        "contact_phone": "",
+        "disclaimer_accepted": true
+      },
+      "expected": {
+        "businessName": "TEST ONLY — Example Service Company",
+        "industry": "Home Services",
+        "niche": "Example service",
+        "teamSize": "2–5",
+        "monthlyLeads": 50,
+        "avgJobValue": 2500,
+        "closeRate": 0.3,
+        "captureScore": {
+          "score": 27,
+          "findings": [
+            "Response time: Under 5 minutes",
+            "Phone backup: Voicemail only",
+            "Digital backup: Auto-responder",
+            "Lead intake is fragmented across multiple systems",
+            "Only 1 contact channel(s) — limited ways for leads to reach you"
+          ],
+          "blindspots": [
+            "AI-powered intent routing and lead qualification can dramatically cut your response time and qualify leads before they ever reach a human — you're missing this layer"
+          ]
+        },
+        "convertScore": {
+          "score": 45,
+          "findings": [
+            "Quote follow-up: Automated follow-up sequence",
+            "No-show recovery: Yes, automatically",
+            "Pipeline tracking is incomplete or informal",
+            "Automation: Yes"
+          ],
+          "blindspots": []
+        },
+        "compoundScore": {
+          "score": 65,
+          "findings": [
+            "Dormant lead database: 250",
+            "Review generation: Yes, automatically"
+          ],
+          "blindspots": []
+        },
+        "overallScore": 43,
+        "blindspots": [
+          "You told us \"Missed calls\" is your biggest friction point — our analysis confirms this is a measurable gap, not just a feeling.",
+          "AI-powered intent routing and lead qualification can dramatically cut your response time and qualify leads before they ever reach a human — you're missing this layer",
+          "AI Voice & Booking Agents can answer every call, book the appointment, and send a confirmation — 24/7, without you picking up. This is your single biggest untapped Capture lever.",
+          "Most of your unconverted leads are sitting in silence right now. An Omnichannel AI Agent picks up every conversation and keeps moving them toward a yes, automatically.",
+          "Your past customer database and review profile are two revenue streams sitting completely idle. An AI Campaign Agent works both simultaneously, every month, without your involvement."
+        ],
+        "actionPlan": {
+          "quickWins": [
+            "Deploy an AI Voice Agent that answers every call, qualifies the lead, and books the appointment — your front door never closes again.",
+            "Activate an Omnichannel AI Agent across SMS, web chat, and social DMs — one agent, every channel, zero manual follow-up required.",
+            "Launch an AI Campaign Agent against your dormant database — even a 10% response rate on 100 cold contacts generates immediate revenue.",
+            "Set up auto-responders for after-hours leads on your website and phone system",
+            "Enable instant SMS text-back for every missed call (tools like Twilio + Zapier, ~$30/mo)",
+            "Train your team on a strict sub-5-minute response protocol for all new inquiries"
+          ],
+          "supportingActions": [
+            "Audit your Google Business Profile and website for AI search visibility",
+            "Centralize all lead intake into one system (CRM or booking tool)",
+            "Add at least one more contact channel (e.g., website chat or online booking)"
+          ]
+        },
+        "totalMonthlyGap": 3200,
+        "annualizedGap": 38400,
+        "gapBreakdown": {
+          "captureGap": 100,
+          "convertGap": 2350,
+          "compoundGap": 750,
+          "total": 3200,
+          "captureCalc": "50 leads × 5% unreached × 5% lost to speed × 30% would-close × $2,500 avg job",
+          "convertCalc": "($469 no-show recovery) + ($1,875 quote follow-up recovery)",
+          "compoundCalc": "50 leads × 2% reputation drag × 30% close rate × $2,500 avg job",
+          "captureGapLow": 75,
+          "captureGapHigh": 125,
+          "convertGapLow": 1763,
+          "convertGapHigh": 2938,
+          "compoundGapLow": 563,
+          "compoundGapHigh": 938,
+          "totalLow": 2400,
+          "totalHigh": 4000,
+          "confidenceBand": 0.25
+        },
+        "recommendedTier": "Operating System",
+        "tierReason": "At 50 leads/month, your volume demands full operational transformation. Operating System deploys the complete Sequential Revenue™ loop: Capture (24/7 AI Front Door for speed-to-lead + missed calls), Convert (Invisible Sales Rep for quotes, no-shows, and pipeline), and Compound (review automation + the Found-Money DBR Campaign that turns your dormant database into immediate revenue). With a Capture score of 27/100, you need all three pillars working as one loop.",
+        "adSpend": 1000,
+        "monthlySalesVolume": 12,
+        "aiSearchFrequency": "Yes — we show up regularly",
+        "aiReadiness": "Yes — we've optimized for AI discovery",
+        "financialNarrative": {
+          "currentMonthlyRevenue": 30000,
+          "totalMonthlyGap": 3200,
+          "totalMonthlyGapLow": 2400,
+          "totalMonthlyGapHigh": 4000,
+          "captureGap": 100,
+          "conversionGap": 2350,
+          "compoundingGap": 750,
+          "conservativeMonthlyRecovery": 1600,
+          "fullMonthlyRecovery": 3200,
+          "conservativeAnnualGain": 19200,
+          "conservativeAnnualGainLow": 14400,
+          "conservativeAnnualGainHigh": 24000,
+          "fullAnnualGain": 38400,
+          "currentAnnualRevenue": 360000,
+          "potentialAnnualRevenue": 379200,
+          "dailyCostOfInaction": 107,
+          "sixMonthInactionCost": 19200,
+          "twelveMonthInactionCost": 38400,
+          "threeYearInactionCost": 115200,
+          "cumulativeGainByMonth": [
+            1600,
+            3200,
+            4800,
+            6400,
+            8000,
+            9600,
+            11200,
+            12800,
+            14400,
+            16000,
+            17600,
+            19200
+          ],
+          "yearOneGain": 19200,
+          "yearThreeGain": 96000,
+          "yearFiveGain": 172800,
+          "foundMoneyPotential": 20000,
+          "foundMoneyPotentialLow": 12000,
+          "foundMoneyPotentialHigh": 28000,
+          "confidenceBand": 0.25
+        },
+        "industryBenchmark": {
+          "industryLabel": "service businesses",
+          "captureStats": "Lead follow-up rate improved from 31% to 89% after closing speed gaps",
+          "conversionStats": "Automated follow-up sequences recovered 20-35% of previously lost bookings",
+          "compoundStats": "Automated review requests drove consistent 5-star growth month over month"
+        },
+        "userPainPoints": {
+          "topPain": {
+            "value": "Missed calls",
+            "severity": 3,
+            "pillar": "drag"
+          },
+          "allPains": [
+            {
+              "value": "Missed calls",
+              "severity": 3,
+              "pillar": "drag"
+            }
+          ],
+          "pillarConcernScores": {
+            "capture": 0,
+            "convert": 0,
+            "compound": 0,
+            "drag": 3
+          },
+          "primaryPillar": "drag",
+          "summary": "You told us \"Missed calls\" is your most painful friction point. That maps to your Operational execution pillar."
+        },
+        "inputCoherence": {
+          "consistent": true,
+          "warning": null,
+          "impliedCloseRate": 0.24,
+          "impliedMonthlyLeads": 40
+        },
+        "referralLeadSplit": 50,
+        "referralLeadsPerMonth": 25,
+        "paidLeadsPerMonth": 25,
+        "paidCloseRate": null,
+        "paidCloseGap": null
+      }
+    },
+    {
+      "name": "last-enums",
+      "data": {
+        "business_name": "TEST ONLY — Example Service Company",
+        "website_url": "example.com",
+        "revenue_pain": [
+          {
+            "value": "Missed calls",
+            "severity": 3
+          }
+        ],
+        "industry": "Home Services",
+        "niche_specificity": "Example service",
+        "team_size": "30+",
+        "avg_job_value": "2500",
+        "monthly_sales_volume": "12",
+        "ad_spend": "1000",
+        "monthly_lead_volume": "45",
+        "first_contact_speed": "It varies wildly (inconsistent)",
+        "lead_unavailability": "Almost always (we're rarely available when they call)",
+        "phone_unavailable_handling": "Honestly, most calls get missed",
+        "digital_unavailable_handling": "Many slip through",
+        "no_show_recovery": "No (once they no-show, they're gone)",
+        "quote_followup": "Nothing (once we quote, we wait for them to decide)",
+        "dormant_leads": "250",
+        "no_show_rate": "I don't track this",
+        "contact_channels": [
+          "Text/SMS"
+        ],
+        "ai_search_frequency": "Not sure — haven't checked",
+        "ai_readiness": "We don't have much of an online presence",
+        "has_automations": "No — everything is done manually",
+        "has_ai_intent": "No — we haven't explored AI tools yet",
+        "review_request": "We rely on organic reviews / we don't really ask",
+        "close_rate": "40",
+        "intake_centralization": "Mostly in people's heads / phones — not captured systematically",
+        "pipeline_tracking": "No, we mostly rely on memory and informal tools",
+        "manual_hours": "I'm not sure",
+        "contact_first_name": "Test",
+        "contact_last_name": "Reviewer",
+        "contact_email": "reviewer@example.com",
+        "contact_phone": "",
+        "disclaimer_accepted": true
+      },
+      "expected": {
+        "businessName": "TEST ONLY — Example Service Company",
+        "industry": "Home Services",
+        "niche": "Example service",
+        "teamSize": "30+",
+        "monthlyLeads": 50,
+        "avgJobValue": 2500,
+        "closeRate": 0.3,
+        "captureScore": {
+          "score": 0,
+          "findings": [
+            "Response time: It varies wildly",
+            "Frequently unavailable when leads try to reach you",
+            "Phone backup: Honestly, most calls get missed",
+            "Digital backup: Many slip through",
+            "Lead intake is fragmented across multiple systems",
+            "Only 1 contact channel(s) — limited ways for leads to reach you",
+            "Operational drag applied to all scores"
+          ],
+          "blindspots": [
+            "Slow response time is your single biggest Capture friction point — 78% of customers go with whoever responds first",
+            "Leads arriving when you're unavailable are going to competitors with always-on systems",
+            "AI-powered search (ChatGPT, Google AI Overviews) is becoming the new front door — without optimization, you're invisible to these platforms",
+            "AI-powered intent routing and lead qualification can dramatically cut your response time and qualify leads before they ever reach a human — you're missing this layer",
+            "Without centralized intake, leads fall through the cracks before anyone even knows they exist"
+          ]
+        },
+        "convertScore": {
+          "score": 0,
+          "findings": [
+            "Quote follow-up: Nothing",
+            "No-show recovery: No",
+            "Pipeline tracking is incomplete or informal",
+            "Automation: No"
+          ],
+          "blindspots": [
+            "Quotes without persistent follow-up close at less than half the rate of automated sequences — this is likely your biggest conversion gap",
+            "No-shows represent recoverable revenue — automated rebooking recaptures 20-35% of lost appointments",
+            "Without pipeline visibility, you can't measure where deals stall — what you can't see, you can't fix",
+            "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold"
+          ]
+        },
+        "compoundScore": {
+          "score": 48,
+          "findings": [
+            "Dormant lead database: 250",
+            "Review generation: We rely on organic reviews / we don't really ask"
+          ],
+          "blindspots": [
+            "Reviews are your compounding engine — every 5-star review generates future leads passively, and you're leaving this on the table"
+          ]
+        },
+        "overallScore": 12,
+        "blindspots": [
+          "You told us \"Missed calls\" is your biggest friction point — our analysis confirms this is a measurable gap, not just a feeling.",
+          "Slow response time is your single biggest Capture friction point — 78% of customers go with whoever responds first",
+          "Leads arriving when you're unavailable are going to competitors with always-on systems",
+          "AI-powered search (ChatGPT, Google AI Overviews) is becoming the new front door — without optimization, you're invisible to these platforms",
+          "AI-powered intent routing and lead qualification can dramatically cut your response time and qualify leads before they ever reach a human — you're missing this layer",
+          "Without centralized intake, leads fall through the cracks before anyone even knows they exist",
+          "Quotes without persistent follow-up close at less than half the rate of automated sequences — this is likely your biggest conversion gap",
+          "No-shows represent recoverable revenue — automated rebooking recaptures 20-35% of lost appointments",
+          "Without pipeline visibility, you can't measure where deals stall — what you can't see, you can't fix",
+          "Businesses with full CRM automation close 30-50% more deals than manual operations — every step that requires a human to remember is a step where leads go cold",
+          "Reviews are your compounding engine — every 5-star review generates future leads passively, and you're leaving this on the table",
+          "AI Voice & Booking Agents can answer every call, book the appointment, and send a confirmation — 24/7, without you picking up. This is your single biggest untapped Capture lever.",
+          "Most of your unconverted leads are sitting in silence right now. An Omnichannel AI Agent picks up every conversation and keeps moving them toward a yes, automatically.",
+          "Your past customer database and review profile are two revenue streams sitting completely idle. An AI Campaign Agent works both simultaneously, every month, without your involvement."
+        ],
+        "actionPlan": {
+          "quickWins": [
+            "Deploy an AI Voice Agent that answers every call, qualifies the lead, and books the appointment — your front door never closes again.",
+            "Activate an Omnichannel AI Agent across SMS, web chat, and social DMs — one agent, every channel, zero manual follow-up required.",
+            "Launch an AI Campaign Agent against your dormant database — even a 10% response rate on 100 cold contacts generates immediate revenue.",
+            "Set up auto-responders for after-hours leads on your website and phone system",
+            "Enable instant SMS text-back for every missed call (tools like Twilio + Zapier, ~$30/mo)",
+            "Train your team on a strict sub-5-minute response protocol for all new inquiries"
+          ],
+          "supportingActions": [
+            "Audit your Google Business Profile and website for AI search visibility",
+            "Centralize all lead intake into one system (CRM or booking tool)",
+            "Add at least one more contact channel (e.g., website chat or online booking)",
+            "Identify your top 3 manual tasks and map them to automation candidates — most CRMs can handle follow-up, reminders, and intake automatically"
+          ]
+        },
+        "totalMonthlyGap": 21150,
+        "annualizedGap": 253800,
+        "gapBreakdown": {
+          "captureGap": 10150,
+          "convertGap": 6100,
+          "compoundGap": 4900,
+          "total": 21150,
+          "captureCalc": "50 leads × 60% unreached × 45% lost to speed × 30% would-close × $2,500 avg job",
+          "convertCalc": "($1,406 no-show recovery) + ($4,688 quote follow-up recovery)",
+          "compoundCalc": "50 leads × 13% reputation drag × 30% close rate × $2,500 avg job",
+          "captureGapLow": 6598,
+          "captureGapHigh": 13703,
+          "convertGapLow": 3965,
+          "convertGapHigh": 8235,
+          "compoundGapLow": 3185,
+          "compoundGapHigh": 6615,
+          "totalLow": 13748,
+          "totalHigh": 28553,
+          "confidenceBand": 0.35
+        },
+        "recommendedTier": "Operating System",
+        "tierReason": "At 50 leads/month, your volume demands full operational transformation. Operating System deploys the complete Sequential Revenue™ loop: Capture (24/7 AI Front Door for speed-to-lead + missed calls), Convert (Invisible Sales Rep for quotes, no-shows, and pipeline), and Compound (review automation + the Found-Money DBR Campaign that turns your dormant database into immediate revenue). With a Convert score of 0/100, you need all three pillars working as one loop.",
+        "adSpend": 1000,
+        "monthlySalesVolume": 12,
+        "aiSearchFrequency": "Not sure — haven't checked",
+        "aiReadiness": "We don't have much of an online presence",
+        "financialNarrative": {
+          "currentMonthlyRevenue": 30000,
+          "totalMonthlyGap": 21150,
+          "totalMonthlyGapLow": 13748,
+          "totalMonthlyGapHigh": 28553,
+          "captureGap": 10150,
+          "conversionGap": 6100,
+          "compoundingGap": 4900,
+          "conservativeMonthlyRecovery": 10575,
+          "fullMonthlyRecovery": 21150,
+          "conservativeAnnualGain": 126900,
+          "conservativeAnnualGainLow": 82485,
+          "conservativeAnnualGainHigh": 171315,
+          "fullAnnualGain": 253800,
+          "currentAnnualRevenue": 360000,
+          "potentialAnnualRevenue": 486900,
+          "dailyCostOfInaction": 705,
+          "sixMonthInactionCost": 126900,
+          "twelveMonthInactionCost": 253800,
+          "threeYearInactionCost": 761400,
+          "cumulativeGainByMonth": [
+            10575,
+            21150,
+            31725,
+            42300,
+            52875,
+            63450,
+            74025,
+            84600,
+            95175,
+            105750,
+            116325,
+            126900
+          ],
+          "yearOneGain": 126900,
+          "yearThreeGain": 634500,
+          "yearFiveGain": 1142100,
+          "foundMoneyPotential": 20000,
+          "foundMoneyPotentialLow": 10000,
+          "foundMoneyPotentialHigh": 30000,
+          "confidenceBand": 0.35
+        },
+        "industryBenchmark": {
+          "industryLabel": "service businesses",
+          "captureStats": "Lead follow-up rate improved from 31% to 89% after closing speed gaps",
+          "conversionStats": "Automated follow-up sequences recovered 20-35% of previously lost bookings",
+          "compoundStats": "Automated review requests drove consistent 5-star growth month over month"
+        },
+        "userPainPoints": {
+          "topPain": {
+            "value": "Missed calls",
+            "severity": 3,
+            "pillar": "drag"
+          },
+          "allPains": [
+            {
+              "value": "Missed calls",
+              "severity": 3,
+              "pillar": "drag"
+            }
+          ],
+          "pillarConcernScores": {
+            "capture": 0,
+            "convert": 0,
+            "compound": 0,
+            "drag": 3
+          },
+          "primaryPillar": "drag",
+          "summary": "You told us \"Missed calls\" is your most painful friction point. That maps to your Operational execution pillar."
+        },
+        "inputCoherence": {
+          "consistent": true,
+          "warning": null,
+          "impliedCloseRate": 0.24,
+          "impliedMonthlyLeads": 40
+        },
+        "referralLeadSplit": 50,
+        "referralLeadsPerMonth": 25,
+        "paidLeadsPerMonth": 25,
+        "paidCloseRate": null,
+        "paidCloseGap": null
+      }
+    }
+  ]
+}

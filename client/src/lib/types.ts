@@ -202,6 +202,7 @@ export const OperationalComplexitySchema = z.enum([
 ]);
 
 export const AssessmentSchema = z.object({
+  scoring_model_version: z.literal("shared-v2").optional(),
   revenue_pain: RevenuePainSchema,
   business_name: z.string().min(1, "Company name is required"),
   website_url: z.string().min(1, "Website URL is required").regex(/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/, "Please enter a valid URL"),

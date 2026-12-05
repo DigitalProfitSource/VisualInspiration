@@ -128,7 +128,8 @@ export interface AssessmentResult {
   paidCloseGap: number | null;      // overallCloseRate% - paidCloseRate% (null when N/A)
 }
 
-function parseMonthlyLeads(value: string): number {
+function parseMonthlyLeads(value: string, modern = false): number {
+  if (modern && /^\d+$/.test(value.trim())) return Math.max(0, Number(value));
   if (value.includes("I don't know")) return 50;
   if (value.includes("200+")) return 250;
   if (value.includes("101-200")) return 150;
@@ -144,7 +145,8 @@ function parseJobValue(value: string): number {
   return parseInt(cleaned) || 2500;
 }
 
-function parseCloseRate(value: string): number {
+function parseCloseRate(value: string, modern = false): number {
+  if (modern && /^\d+(?:\.\d+)?$/.test(value.trim())) return Math.min(100, Math.max(0, Number(value))) / 100;
   if (value.includes("I don't know")) return 0.30;
   if (value.includes("9-10")) return 0.95;
   if (value.includes("8-9")) return 0.85;
@@ -175,6 +177,16 @@ function parseManualHours(value: string): number {
   if (value.includes("3-5")) return 4;
   if (value.includes("0-2")) return 1;
   return 8;
+}
+
+function answerPenalty(value: number | undefined, fallback: number, data: AssessmentData): number {
+  return data.scoring_model_version === "shared-v2" ? (value ?? fallback) : (value || fallback);
+}
+
+function numericDormantBucket(value: string): string {
+  if (!/^\d+$/.test(value.trim())) return value;
+  const count = Number(value);
+  return count >= 500 ? "500+" : count >= 100 ? "100–499" : "Under 100";
 }
 
 function clampScore(score: number): number {
@@ -335,7 +347,7 @@ function calculateCaptureScore(data: AssessmentData): PillarScore {
     "It varies wildly (inconsistent)": -30
   };
 
-  const speedPenalty = speedScores[data.first_contact_speed] || -18;
+  const speedPenalty = answerPenalty(speedScores[data.first_contact_speed], -18, data);
   score += speedPenalty;
   const responseLabel = data.first_contact_speed.split('(')[0].trim();
   findings.push(`Response time: ${responseLabel}`);
@@ -349,7 +361,7 @@ function calculateCaptureScore(data: AssessmentData): PillarScore {
     "Often (we miss a significant number of calls/messages)": -18,
     "Almost always (we're rarely available when they call)": -28
   };
-  const unavailPenalty = unavailabilityScores[data.lead_unavailability] || -12;
+  const unavailPenalty = answerPenalty(unavailabilityScores[data.lead_unavailability], -12, data);
   score += unavailPenalty;
   if (unavailPenalty <= -18) {
     findings.push("Frequently unavailable when leads try to reach you");
@@ -362,7 +374,7 @@ function calculateCaptureScore(data: AssessmentData): PillarScore {
     "AI voice assistant": 0,
     "Honestly, most calls get missed": -15
   };
-  score += phoneScores[data.phone_unavailable_handling] || -8;
+  score += answerPenalty(phoneScores[data.phone_unavailable_handling], -8, data);
   findings.push(`Phone backup: ${data.phone_unavailable_handling}`);
 
   const digitalScores: Record<string, number> = {
@@ -371,7 +383,7 @@ function calculateCaptureScore(data: AssessmentData): PillarScore {
     "We respond when we can": -8,
     "Many slip through": -14
   };
-  score += digitalScores[data.digital_unavailable_handling] || -6;
+  score += answerPenalty(digitalScores[data.digital_unavailable_handling], -6, data);
   findings.push(`Digital backup: ${data.digital_unavailable_handling}`);
 
   const aiSearchScores: Record<string, number> = {
@@ -380,7 +392,7 @@ function calculateCaptureScore(data: AssessmentData): PillarScore {
     "No — we don't show up": -10,
     "Not sure — haven't checked": -7
   };
-  score += aiSearchScores[data.ai_search_frequency] || -5;
+  score += answerPenalty(aiSearchScores[data.ai_search_frequency], -5, data);
 
   const aiReadinessScores: Record<string, number> = {
     "Yes — we've optimized for AI discovery": 0,
@@ -388,7 +400,7 @@ function calculateCaptureScore(data: AssessmentData): PillarScore {
     "No — we haven't thought about it": -10,
     "We don't have much of an online presence": -15
   };
-  const readinessPenalty = aiReadinessScores[data.ai_readiness] || -8;
+  const readinessPenalty = answerPenalty(aiReadinessScores[data.ai_readiness], -8, data);
   score += readinessPenalty;
   if (readinessPenalty <= -10) {
     blindspots.push("AI-powered search (ChatGPT, Google AI Overviews) is becoming the new front door — without optimization, you're invisible to these platforms");
@@ -400,7 +412,7 @@ function calculateCaptureScore(data: AssessmentData): PillarScore {
     "No — we've looked into it but haven't implemented anything": -6,
     "No — we haven't explored AI tools yet": -8
   };
-  const aiIntentPenalty = aiIntentScores[data.has_ai_intent] || -6;
+  const aiIntentPenalty = answerPenalty(aiIntentScores[data.has_ai_intent], -6, data);
   score += aiIntentPenalty;
   if (aiIntentPenalty <= -6) {
     blindspots.push("AI-powered intent routing and lead qualification can dramatically cut your response time and qualify leads before they ever reach a human — you're missing this layer");
@@ -411,7 +423,7 @@ function calculateCaptureScore(data: AssessmentData): PillarScore {
     "In multiple tools (email, spreadsheets, notes)": -6,
     "Mostly in people's heads / phones — not captured systematically": -14
   };
-  const intakePenalty = intakeScores[data.intake_centralization] || -8;
+  const intakePenalty = answerPenalty(intakeScores[data.intake_centralization], -8, data);
   score += intakePenalty;
   if (intakePenalty <= -6) {
     findings.push("Lead intake is fragmented across multiple systems");
@@ -446,7 +458,7 @@ function calculateConvertScore(data: AssessmentData): PillarScore {
     "One attempt (we follow up once, then stop)": -22,
     "Nothing (once we quote, we wait for them to decide)": -30
   };
-  const followUpPenalty = followUpScores[data.quote_followup] || -15;
+  const followUpPenalty = answerPenalty(followUpScores[data.quote_followup], -15, data);
   score += followUpPenalty;
   findings.push(`Quote follow-up: ${data.quote_followup.split('(')[0].trim()}`);
   if (followUpPenalty <= -22) {
@@ -460,7 +472,7 @@ function calculateConvertScore(data: AssessmentData): PillarScore {
     "Rarely (we try but it's inconsistent)": -22,
     "No (once they no-show, they're gone)": -28
   };
-  const noShowRecoveryPenalty = noShowRecoveryScores[data.no_show_recovery] || -12;
+  const noShowRecoveryPenalty = answerPenalty(noShowRecoveryScores[data.no_show_recovery], -12, data);
   score += noShowRecoveryPenalty;
   findings.push(`No-show recovery: ${data.no_show_recovery.split('(')[0].trim()}`);
   if (noShowRecoveryPenalty <= -15) {
@@ -474,14 +486,14 @@ function calculateConvertScore(data: AssessmentData): PillarScore {
     "35%+ (critical—major revenue drain)": -24,
     "I don't track this": -12
   };
-  score += noShowRateScores[data.no_show_rate] || -10;
+  score += answerPenalty(noShowRateScores[data.no_show_rate], -10, data);
 
   const pipelineScores: Record<string, number> = {
     "Yes, consistently in a CRM or job system": 0,
     "Partially (some data is tracked, some isn't)": -10,
     "No, we mostly rely on memory and informal tools": -20
   };
-  const pipelinePenalty = pipelineScores[data.pipeline_tracking] || -10;
+  const pipelinePenalty = answerPenalty(pipelineScores[data.pipeline_tracking], -10, data);
   score += pipelinePenalty;
   if (pipelinePenalty <= -10) {
     findings.push("Pipeline tracking is incomplete or informal");
@@ -502,7 +514,13 @@ function calculateConvertScore(data: AssessmentData): PillarScore {
     "9-10 out of 10 (90-100%)": 0,
     "I don't know": -10
   };
-  score += closeRateScores[data.close_rate] || -8;
+  if (data.scoring_model_version === "shared-v2" && /^\d+(?:\.\d+)?$/.test(data.close_rate.trim())) {
+    const rate = parseCloseRate(data.close_rate, true) * 100;
+    // Retain the existing server model's percentage bands and penalties.
+    score += rate <= 20 ? -15 : rate <= 30 ? -12 : rate <= 40 ? -8 : rate <= 50 ? -4 : 0;
+  } else {
+    score += answerPenalty(closeRateScores[data.close_rate], -8, data);
+  }
 
   const automationScores: Record<string, number> = {
     "Yes — we have workflows set up (CRM sequences, auto-texts, etc.)": 0,
@@ -535,7 +553,8 @@ function calculateCompoundScore(data: AssessmentData): PillarScore {
     "Under 100": -8,
     "I'm not sure / we don't track this": -20
   };
-  const dormantPenalty = dormantScores[data.dormant_leads] || -15;
+  const dormantValue = data.scoring_model_version === "shared-v2" ? numericDormantBucket(data.dormant_leads) : data.dormant_leads;
+  const dormantPenalty = answerPenalty(dormantScores[dormantValue], -15, data);
   score += dormantPenalty;
   findings.push(`Dormant lead database: ${data.dormant_leads.split('(')[0].trim()}`);
   if (dormantPenalty <= -18) {
@@ -548,7 +567,7 @@ function calculateCompoundScore(data: AssessmentData): PillarScore {
     "Sometimes (only our best customers)": -25,
     "We rely on organic reviews / we don't really ask": -35
   };
-  const reviewPenalty = reviewScores[data.review_request] || -20;
+  const reviewPenalty = answerPenalty(reviewScores[data.review_request], -20, data);
   score += reviewPenalty;
   findings.push(`Review generation: ${data.review_request.split('(')[0].trim()}`);
   if (reviewPenalty <= -25) {
@@ -1044,7 +1063,8 @@ function calculateFinancialNarrative(
   conversionGap: number,
   compoundingGap: number,
   dormantLeads: string,
-  confidenceBand: number
+  confidenceBand: number,
+  modern = false
 ): FinancialNarrative {
   const estimatedJobs = monthlySalesVolume > 0
     ? monthlySalesVolume
@@ -1086,6 +1106,7 @@ function calculateFinancialNarrative(
       break;
     }
   }
+  if (modern && /^\d+$/.test(dormantLeads.trim())) dormantLeadMidpoint = Number(dormantLeads);
   const foundMoneyPotential = Math.round(dormantLeadMidpoint * 0.08 * avgJobValue);
   // Found money reactivation is especially uncertain — widen the band.
   const foundMoneyBand = applyBand(foundMoneyPotential, Math.min(confidenceBand + 0.15, 0.60));
@@ -1122,9 +1143,10 @@ function calculateFinancialNarrative(
 }
 
 export function calculateResults(data: AssessmentData): AssessmentResult {
-  const monthlyLeadsReported = parseMonthlyLeads(data.monthly_lead_volume);
+  const modern = data.scoring_model_version === "shared-v2";
+  const monthlyLeadsReported = parseMonthlyLeads(data.monthly_lead_volume, modern);
   const avgJobValue = parseJobValue(data.avg_job_value);
-  const closeRate = parseCloseRate(data.close_rate);
+  const closeRate = parseCloseRate(data.close_rate, modern);
   const adSpend = parseInt((data.ad_spend || "0").replace(/[$,]/g, '')) || 0;
   const monthlySalesVolume = parseInt((data.monthly_sales_volume || "0").replace(/[$,]/g, '')) || 0;
 
@@ -1277,7 +1299,8 @@ export function calculateResults(data: AssessmentData): AssessmentResult {
     gapBreakdown.convertGap,
     gapBreakdown.compoundGap,
     data.dormant_leads,
-    confidenceBand
+    confidenceBand,
+    modern
   );
 
   const industryBenchmark = getIndustryBenchmark(data.industry);

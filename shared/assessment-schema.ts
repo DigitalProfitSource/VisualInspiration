@@ -199,6 +199,7 @@ export const AICampaignsReviewsAwarenessSchema = z.enum([
 ]);
 
 export const AssessmentDataSchema = z.object({
+  scoring_model_version: z.literal("shared-v2").optional(),
   business_name: z.string().min(1, "Company name is required"),
   website_url: z.string().regex(/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/, "Please enter a valid URL").or(z.literal("")),
   revenue_pain: RevenuePainSchema,

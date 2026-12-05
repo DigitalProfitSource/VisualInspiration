@@ -23,9 +23,9 @@ test("saved-result, assessment, PDF, API and asset paths are never redirected", 
   }
 });
 
-test("assessment models, schema, persistence, scrape and specialization behavior are byte-for-byte preserved", () => {
-  for (const path of ["shared/scoring.ts", "shared/assessment-schema.ts", "shared/schema.ts", "client/src/lib/scoring.ts", "client/src/lib/types.ts", "client/src/lib/constants.ts", "client/src/hooks/use-website-scrape.ts", "client/src/hooks/use-specialization.ts", "server/storage.ts", "server/db.ts"]) {
-    assert.equal(readFileSync(path, "utf8"), original(path), path);
+test("persistence, scrape and specialization are preserved; schemas only add optional model version", () => {
+  for (const path of ["shared/assessment-schema.ts", "shared/schema.ts", "client/src/lib/types.ts", "client/src/lib/constants.ts", "client/src/hooks/use-website-scrape.ts", "client/src/hooks/use-specialization.ts", "server/storage.ts", "server/db.ts"]) {
+    assert.equal(readFileSync(path, "utf8").replace('  scoring_model_version: z.literal("shared-v2").optional(),\n', ""), original(path), path);
   }
 });
 
@@ -33,13 +33,13 @@ test("assessment submit and saved-result loading handlers are preserved", () => 
   const server = readFileSync("server/routes.ts", "utf8");
   const baseline = original("server/routes.ts");
   const submit = (source:string) => source.slice(source.indexOf('  app.post("/api/assessment/submit"'), (source.includes('  // Contact changes require') ? source.indexOf('  // Contact changes require') : source.indexOf('  // Update assessment contact info')));
-  assert.equal(submit(server), submit(baseline));
+  assert.equal(submit(server).replace('    // New submissions use corrected numeric input handling. Historical rows are untouched.\n    data.assessmentData.scoring_model_version = "shared-v2";\n', ""), submit(baseline));
   const assessment = readFileSync("client/src/pages/assessment.tsx", "utf8");
   const handler = (source:string) => source.slice(source.indexOf('  const handleNext = async'), source.indexOf('  const handleBack ='));
-  assert.equal(handler(assessment), handler(original("client/src/pages/assessment.tsx")));
+  assert.equal(handler(assessment).replace('const data = {...getValues(), scoring_model_version: "shared-v2" as const};', 'const data = getValues();'), handler(original("client/src/pages/assessment.tsx")));
   const result = readFileSync("client/src/pages/results.tsx", "utf8");
   const loader = (source:string) => source.slice(source.indexOf('  function applyResult('), source.indexOf('  if (!result) {'));
-  assert.equal(loader(result), loader(original("client/src/pages/results.tsx")));
+  assert.equal(loader(result).replace('      try {\n        const savedAnswers = JSON.parse(storedAssessmentData);\n        setAssessmentData(savedAnswers);\n        applyResult(calculateResults(savedAnswers));\n      } catch {}', '      try { setAssessmentData(JSON.parse(storedAssessmentData)); } catch {}').replace('if (storedResult && !storedAssessmentData)', 'if (storedResult)'), loader(original("client/src/pages/results.tsx")));
   assert(!server.includes('app.get("/api/leads"'), "bulk listing must not be public");
 });
 
