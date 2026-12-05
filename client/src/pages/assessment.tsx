@@ -43,6 +43,7 @@ import {
   resolveIndustryConfig,
 } from "@/lib/constants";
 import { calculateResults, AssessmentResult } from "@/lib/scoring";
+import { readSubmissionResponse } from "@shared/submission-response";
 import {
   GlassButton,
   GlassCard,
@@ -80,6 +81,7 @@ const ASSESSMENT_STEPS: Step[] = [
 export default function Assessment() {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState('');
   const [submittedLeadId, setSubmittedLeadId] = useState('');
@@ -267,6 +269,7 @@ export default function Assessment() {
     if (!isValid) return;
 
     if (currentStepIndex === ASSESSMENT_STEPS.length - 1) {
+      setSubmissionError(null);
       setIsSubmitting(true);
       const data = {...getValues(), scoring_model_version: "shared-v2" as const};
 
@@ -286,7 +289,7 @@ export default function Assessment() {
           }),
         });
         
-        const responseData = await response.json();
+        const responseData = await readSubmissionResponse(response);
         
         sessionStorage.setItem('assessmentResult', JSON.stringify(result));
         sessionStorage.setItem('assessmentData', JSON.stringify(data));
@@ -298,6 +301,7 @@ export default function Assessment() {
         setSubmitted(true);
       } catch (error) {
         console.error('Error submitting assessment:', error);
+        setSubmissionError('We could not confirm your assessment request. Your answers are still here. Please try again or contact hello@simplesequence.ai.');
       } finally {
         setIsSubmitting(false);
       }
@@ -2125,6 +2129,7 @@ export default function Assessment() {
                 </div>
               )}
 
+              {submissionError && <p role="alert" className="mt-6 text-sm text-red-300">{submissionError}</p>}
               <div className="flex justify-between mt-8 pt-6 border-t border-slate-700/50">
                 <GlassButton
                   type="button"
